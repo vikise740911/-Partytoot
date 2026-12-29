@@ -1,0 +1,50 @@
+/* חדר המסיבה */
+/* נכנס למסך אחד יחד עם עיגולי הנושאים */
+.proom{--ph:clamp(290px,calc(100svh - 400px),470px);position:relative;margin-top:18px;aspect-ratio:2.7;max-height:var(--ph);width:min(100%,calc(var(--ph)*3.3));margin-inline:auto;border-radius:var(--r);overflow:hidden;background:#E9E1F3;isolation:isolate;-webkit-tap-highlight-color:transparent;user-select:none}
+.proom.tall{--ph:clamp(230px,calc(100svh - 500px),330px);aspect-ratio:auto;height:var(--ph);width:auto;margin-inline:-8px}.pr-stage{position:absolute}
+.pr-in,.pr-room,.pr-old{position:absolute;inset:0}.pr-in{overflow:hidden;border-radius:inherit}.pr-old{z-index:0}
+.proom img{display:block;max-width:none;-webkit-user-drag:none}.proom button{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+.pr-bg{position:absolute}.pr-room{width:100%;right:auto}
+/* הדלת */
+.pr-hole{position:absolute;overflow:hidden}.pr-door{position:absolute;perspective:1100px;perspective-origin:50% 38%}
+.pr-leaf{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,1.35,.45,1)}
+.pr-wood{position:absolute;inset:0;width:100%;height:100%}.pr-post{position:absolute;left:50%;top:18.5%;width:86%;height:auto!important;translate:-50% 0;box-shadow:0 1px 3px rgba(20,8,30,.45)}
+.pr-post.wide{width:97%;top:22%}.pr-edge{position:absolute;top:0;bottom:0;left:100%;width:11px;background:linear-gradient(90deg,#0003,#0006) var(--dc,#5b2f18);transform-origin:0 50%;transform:rotateY(90deg)}
+.pr-sh{position:absolute;inset:0;background:linear-gradient(90deg,#12061f88,#12061f22);opacity:0;transition:opacity .9s}
+.pr-door.ajar .pr-leaf{transform:rotateY(-17deg)}.proom.open .pr-leaf{transform:rotateY(-79deg)}.proom.open .pr-sh{opacity:1}.pr-door:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:4px}
+.proom.open .pr-door{width:0!important;perspective-origin:calc(var(--lw)*.5) 38%}.proom.open .pr-leaf{width:var(--lw);right:auto}
+.pr-sun{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 30%,#fff9,#fff0);pointer-events:none}
+/* האורחים שמציצים ונכנסים */
+.pr-g{position:absolute;bottom:3%;width:62%;aspect-ratio:1;background-size:300% 100%;background-position:calc(var(--i)*50%) 0;transition:translate .7s cubic-bezier(.25,1.5,.45,1);cursor:pointer}
+.pr-g:nth-child(1){left:-6%;bottom:22%;translate:-115% 0;transition-delay:.12s;width:56%}.pr-g:nth-child(2){left:44%;bottom:19%;translate:125% 0;transition-delay:.24s;width:58%}.pr-g:nth-child(3){left:17%;translate:0 120%;transition-delay:.38s;width:68%}
+.ajar~.x{}.proom.open .pr-g{translate:0 0}.pr-room:has(.ajar) .pr-g:nth-child(2){translate:26% 0;transition-delay:.1s}
+/* הדגלים */
+.pr-flags{position:absolute;inset:0 0 auto;height:var(--gh,120px);z-index:3;pointer-events:none;filter:drop-shadow(0 7px 5px rgba(20,8,40,.28))}.pr-flags canvas,.pr-flags svg{position:absolute;left:0;top:0;pointer-events:none}.pr-flags svg{width:100%;height:100%;overflow:visible}
+/* השולחן */
+.pr-table{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pr-table img,.pr-it{position:absolute}.pr-it>img{inset:0;width:100%;height:100%}.pr-it{pointer-events:auto;transform-origin:50% 92%}.pr-it:not(.pr-cake){cursor:grab;touch-action:pan-y!important}.pr-it.up{z-index:6;cursor:grabbing!important;will-change:transform}.pr-it:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
+.pr-s{pointer-events:none}
+.pr-print{left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform-origin:0 0;mix-blend-mode:multiply;border-radius:44px}
+/* עיגול על מקל, מסתובב בין שני ציורים */
+.pr-top{position:absolute;width:0;height:0;pointer-events:none;transform-origin:0 0}.pr-top>i{position:absolute;left:-1.5px;width:3px;bottom:0;height:var(--h);border-radius:2px;background:linear-gradient(90deg,#fff,#d9d2cc)}
+.pr-top>b{position:absolute;left:calc(var(--r)*-.5);width:var(--r);height:var(--r);bottom:calc(var(--h) - var(--r)*.45);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.3,.4,1)}
+.pr-top b img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(20,8,40,.4)}.pr-top b img+img{transform:rotateY(180deg)}.pr-top.flip>b{transform:rotateY(540deg)}
+.pr-it[data-i=cup] .pr-top{z-index:2}.pr-fizz{position:absolute;left:14%;width:48%;top:44%;bottom:6%;pointer-events:none}.pr-fizz i{position:absolute;bottom:0;border-radius:50%;background:#fff;box-shadow:0 0 2px #fff}
+/* להבות */
+.pr-fl{position:absolute;width:0;height:0;pointer-events:none;transform:rotate(var(--lean,0deg))}.pr-fl b{position:absolute;left:calc(var(--u)*-.32);bottom:0;width:calc(var(--u)*.64);height:calc(var(--u)*1.5);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(60% 46% at 50% 76%,#fff 0 30%,#FFE98A 55%,#FFB52E 80%,#FF8A1E00 100%);box-shadow:0 0 calc(var(--u)*.9) calc(var(--u)*.22) #ffb84a88;transform-origin:50% 100%;animation:prfl .34s ease-in-out infinite alternate;transition:scale .22s,opacity .22s}.pr-fl:nth-of-type(2n) b{animation-duration:.27s;animation-delay:-.13s}.pr-fl:nth-of-type(3n) b{animation-duration:.41s;animation-delay:-.2s}
+@keyframes prfl{from{transform:scale(.94,.92) rotate(-3deg)}to{transform:scale(1.05,1.12) rotate(3deg)}}.proom.out .pr-fl b{scale:0;opacity:0;animation:none}
+.pr-smoke{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(#fffc,#fff0 70%);opacity:0}
+/* האור נכבה, והנרות מאירים */
+.pr-dim,.pr-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}.pr-dim{z-index:4;background:#170a3a;mix-blend-mode:multiply}.pr-glow{z-index:5;background:radial-gradient(42% 46% at var(--gx,30%) var(--gy,42%),#ffb347cc,#ff9a3c55 45%,#ff9a3c00 75%);mix-blend-mode:screen}.dark .pr-dim{opacity:.74}.dark .pr-glow{opacity:.8}
+.dark .pr-fl b{box-shadow:0 0 calc(var(--u)*1.8) calc(var(--u)*.6) #ffb84aaa}
+/* כפתורים בתחתית */
+.pr-bar{position:absolute;inset:auto 14px 14px;z-index:8;display:flex;gap:10px;justify-content:space-between;align-items:center;pointer-events:none}.pr-bar>*{pointer-events:auto;white-space:nowrap}.pr-bar .sec{background:#fff}.pr-bar .get{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;background:var(--yellow);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 4px 12px rgba(20,8,40,.25)}.pr-bar .get[hidden]{display:none}.pr-bar .get svg{width:20px;height:20px}
+.pr-bar button{min-height:46px;padding:0 18px!important;border-radius:99px;background:#fff!important;color:var(--purple);font:600 18px/1 inherit;font-family:inherit;box-shadow:0 4px 12px rgba(20,8,40,.25)}.pr-bar button:focus-visible,.pr-bar .get:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media(max-width:640px){.pr-bar{inset:auto 10px 10px;gap:6px}.pr-bar button,.pr-bar .get{font-size:16px;padding:0 14px!important}}
+.proom.off *{animation-play-state:paused!important}.still .proom *{transition:none!important}.still .pr-fl b{animation:none}
+[data-t=fai]{--dc:#4fa594}[data-t=spa]{--dc:#c97a1c}[data-t=coo]{--dc:#157d8c}[data-t=paj]{--dc:#4a2878}
+.pr-guests{position:absolute;inset:0 0 63%;z-index:1}.pr-g:nth-child(1){bottom:26%;width:50%}.pr-g:nth-child(2){bottom:24%;width:52%}.pr-g:nth-child(3){bottom:0;width:62%}.pr-post{top:4.5%;width:70%}.pr-post.wide{top:8%;width:95%}
+.tall :is([data-i=cc1],[data-i=cc2],[data-i=cc3],[data-s=cc1],[data-s=cc2],[data-s=cc3]){display:none}
+
+.tall .pr-bar{flex-direction:row-reverse}
+@media(max-width:360px){.pr-bar{inset:auto 6px 8px;gap:4px}.pr-bar button,.pr-bar .get{font-size:14px;padding:0 10px!important;gap:5px}.pr-bar .get svg{width:16px;height:16px}}

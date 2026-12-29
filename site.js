@@ -1,0 +1,89 @@
+// רכיבים משותפים לכל העמודים: כרטיס, חלון הסבר ורשימת "המסיבה שלי"
+const W='pdf/',$=i=>document.getElementById(i);
+const url=f=>W+encodeURI(f.split('/').pop()).replace(/#/g,'%23');
+const get=(n,f,c='btn',l='')=>`<a class="${c}" href="${url(f)}" target="_blank" rel="noopener"${l?` aria-label="${l}"`:''}>${n}</a>`;
+const spr=(k,i)=>`background-image:url(img/s-${k}.webp);background-position:${i%5*25}% ${Math.floor(i/5)*20}%`;
+const KN={pir:'פיראטים',fai:'פיות',spa:'חלל',coo:'ילדים מבשלים',paj:"מסיבת פיג'מות"},KS={pir:'pir',fai:'fai',spa:'spa',coo:'coo',paj:'pjb'};
+// צבע אחד לכל נושא, בכל מקום באתר. T הוא צבע הטקסט שמעליו
+
+const tk=id=>{const[t,k]=id.split(':');return t==='g'?(G[k].l?G[k].i[0].slice(0,3):NPI[G[k].h]):t==='c'?'':k};
+const kn=k=>k==='paj'?KN[k]:'יום הולדת '+KN[k];
+const NPI={'דייג הפתעות':'fish','נחש מה ההפתעה':'gift','משחק השוקולד':'choc','מרוץ הכדור':'ball'};
+const mins=m=>{const x=(m||[]).find(s=>s.includes('דקות'));return x?Math.max(...x.match(/\d+/g)):0};
+const item=id=>{const[t,k]=id.split(':');
+if(t==='b'){const b=B[k];return{h:'בינגו '+b.n,m:['כ־25 דקות','32 כרטיסים'],min:25,l:[['להורדה',b.f]],pic:`img/c-${k}0.webp`,d:'בכל משחק 32 כרטיסים שונים, 30 ציורים בפתקיות לגזירה ודף מעקב למי שמנהל את המשחק.',n:['דפי המשחק, מודפסים, רצוי על דף עבה','מספריים','קערה לפתקיות','טוש או מטבעות לסימון, לכל ילד'],p:['גוזרים את הכרטיסים ואת הפתקיות.','מכניסים את הפתקיות לקערה.'],g:['כל ילד מקבל כרטיס.','ילד או ילדת יום ההולדת מוציאים פתק ומראים לכולם.','מי שהציור אצלו מסמן אותו בכרטיס.','מי שמסמן ראשון את כל הכרטיס צועק בינגו!'],med:[`img/${k}-bingo.jpg`,`img/${k}-bingo2.jpg`]}}
+if(t==='g'){const x=G[k];return{...x,min:mins(x.m),pic:x.f?`img/${x.f[0]}.jpg`:x.l?`img/${x.i[0]}.jpg`:`img/c-${NPI[x.h]}.webp`,med:x.f||x.l?[...(x.f||[]),...(x.i||[])].map(i=>`img/${i}.jpg`):null}}
+if(t==='c'){const x=K.find(c=>c.k===k);return{...x,p:null,ph:1,pic:`img/${x.v?x.v[0]:'cr-'+k}.jpg`}}
+if(t==='k')return{h:kn(k),m:['שעתיים וחצי'],kit:1,l:T[k].stops.flatMap(s=>s[4]),pic:`img/c-${KS[k]}0.webp`};
+return{h:'קישוטי '+KN[k],m:[],l:[...T[k].stops[0][4],...T[k].stops.at(-1)[4]],pic:`img/st-${T[k].s}.png`}};
+/* רשימת המסיבה, נשמרת בדפדפן */
+let bag=[];try{bag=JSON.parse(localStorage.ptBag||'[]').filter(i=>{try{return item(i).h}catch{return 0}})}catch{}
+let ok={};try{ok=JSON.parse(localStorage.ptNeed||'{}')}catch{}
+const save=()=>{try{localStorage.ptBag=JSON.stringify(bag);localStorage.ptNeed=JSON.stringify(ok)}catch{}};
+const add=(id,h)=>`<button type="button" class="add" data-add="${id}" aria-pressed="${bag.includes(id)}" aria-label="להוסיף את ${h} למסיבה שלי" title="למסיבה שלי"><svg class="p" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg><svg class="y" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l5 5 9-11"/></svg></button>`;
+const sync=()=>{document.querySelectorAll('[data-add]').forEach(b=>b.setAttribute('aria-pressed',bag.includes(b.dataset.add)));document.querySelectorAll('.bag').forEach(b=>{b.querySelector('b').textContent=bag.length;b.classList.toggle('has',!!bag.length)});save()};
+const drawBag=()=>{const I=bag.map(i=>[i,item(i)]),g=I.filter(([,x])=>x.min),t=g.reduce((a,[,x])=>a+x.min,0)+Math.max(0,g.length-1)*5,kit=I.some(([,x])=>x.kit),need=I.filter(([,x])=>x.n);
+$('bagb').innerHTML=`<div class="hd"><h2 id="bt">המסיבה שלי</h2><button type="button" class="x noprint" data-x aria-label="סגירה">${XI}</button></div>`+(!I.length?`<div class="empty"><img class="st" src="img/c-pjb1.webp" alt=""><h3>עוד לא בחרתם כלום</h3><p>לוחצים על הפלוס ליד משחק, יצירה או ערכה, והכול נאסף כאן: ההורדות, הזמנים ורשימת ההכנות.</p></div>`:
+(g.length?`<div class="time"><h3>${t} דקות של משחקים</h3><div class="bar"><i style="width:${Math.min(100,t/1.5)}%"></i></div><p class="small">${kit?'בנוסף לערכה, שיש לה תוכנית משלה.':t<=120?'למסיבה של שעתיים וחצי נשאר זמן גם ליצירה ולעוגה.':t<=150?'זה ממלא כמעט את כל השעתיים וחצי. להשאיר זמן לעוגה!':'זה יותר משעתיים וחצי. אולי לשמור משחק אחד לסוף, אם יישאר זמן.'} כולל 5 דקות מעבר בין משחק למשחק.</p></div>`:'')+
+I.map(([i,x])=>`<div class="it"><img${x.ph?' class="ph"':''} src="${x.pic}" alt=""><div><h3>${x.h}</h3>${x.m.length?`<p class="small">${x.m.join(' · ')}</p>`:''}${x.l?`<div class="ln">${x.l.map(([n,f])=>get(n,f,'',`${n}, ${x.h}`)).join('')}</div>`:'<p class="small">בלי הדפסה</p>'}</div><button type="button" class="x noprint" data-rm="${i}" aria-label="להסיר את ${x.h}">${XI}</button></div>`).join('')+
+(need.length?`<h4>מה להכין</h4><div class="need">${need.map(([i,x])=>x.n.map((n,j)=>`<label><input type="checkbox" data-n="${i}:${j}"${ok[i+':'+j]?' checked':''}><span>${n} <small class="small">(${x.h})</small></span></label>`).join('')).join('')}</div>`:'')+`<div class="files noprint"><button type="button" class="btn" data-print="pb">להדפסת הרשימה</button><button type="button" class="sec" data-clear>לרוקן את הרשימה</button></div><p class="sig"><img src="img/logo.svg" alt=""><span>PartyTOOT.co.il</span></p>`)};
+const XI='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
+/* חלון הסבר */
+const ls=(t,l,o)=>l?`<h4>${t}</h4><${o}>${l.map(x=>`<li>${x}</li>`).join('')}</${o}>`:'';
+const show=id=>{const x=item(id),c=id[0]==='c';
+const fg=(t,s,h='')=>`<figure>${t?`<figcaption>${t}</figcaption>`:''}<img class="ph" src="img/${s}.jpg" alt="${h}"></figure>`;
+const med=c?(x.b?fg('ככה מתחילים','cr-b-'+x.k):'')+(x.v?x.v.map((s,i)=>fg(x.b&&!i?'ככה זה נראה':'',s,x.h+', צילום '+(i+1))).join(''):x.b?fg('ככה זה יוצא','cr-'+x.k,x.h):`<img class="ph" src="${x.pic}" alt="${x.h}">`):x.med?x.med.map(m=>/gm-/.test(m)?`<img class="ph" src="${m}" alt="${x.il?'צילום להמחשה':'צילום מהמשחק'}: ${x.h}">`:`<img src="${m}" alt="דף מתוך ${x.h}">`).join(''):`<img class="st nos" src="${x.pic}" alt="">`;
+$('dlg').innerHTML=`<div class="dl2"><div class="txt"><div class="hd"><h2 id="dt" tabindex="-1">${x.h}</h2><button type="button" class="x" data-x aria-label="סגירה">${XI}</button></div>${x.m.length?`<p class="mt">${x.m.join(' · ')}</p>`:''}${x.d?`<p>${x.d}</p>`:''}<div class="files">${x.l?x.l.map(([n,f])=>get(n==='להורדה'?'להורדה בחינם':n,f)).join(''):''}${add(id,x.h)}</div>${ls('מה צריך',x.n,'ul')}${ls('מכינים מראש',x.p,'ol')}${ls(c?'איך מכינים':'איך משחקים',x.g,'ol')}${x.x?`<details><summary>${x.x[0]}</summary><p>${x.x[1]}</p></details>`:''}<p class="sig"><img src="img/logo.svg" alt=""><span>PartyTOOT.co.il</span></p></div><div class="med">${med}</div></div>`;
+$('dlg').showModal();$('dlg').scrollTop=0;$('dt').focus({preventScroll:true})};
+/* הכרטיס האחיד */
+const card=(id,cls='')=>{const x=item(id),[t,k]=id.split(':');let pic,look='הצצה והסבר';
+if(t==='b')pic=`<img class="pg b${/pir|spa|coo/.test(k)?'':' l'}" src="img/${k}-bingo2.jpg" alt="" loading="lazy"><img class="pg a" src="img/${k}-bingo.jpg" alt="" loading="lazy"><img class="lead-st st" src="${x.pic}" alt="" loading="lazy">`;
+else if(t==='c')pic=`<img class="ph" src="${x.pic}" alt="" loading="lazy">${x.v||x.b?`<img class="ph bf" src="img/${x.v?x.v[1]:'cr-b-'+k}.jpg" alt="" loading="lazy">`:''}<span class="say">הייתי ${x.w}</span>`;
+else if(t==='g'){const im=(c,n,x='jpg')=>`<img class="${c}" src="img/${n}.${x}" alt="" loading="lazy">`,L=n=>/truth|rocks/.test(n)?' l':'';
+/* צילום אמיתי בראש, הדף להדפסה מאחוריו ודמות מלפנים. בלי צילום: שני דפים ודמות. בלי דפים: חפץ, ודמות שמציצה מאחוריו */
+if(x.tri)pic=im('pg b bk l',x.i[0])+`<span class="pg c snap">${im('',x.f[1])}</span><span class="pg a snap">${im('',x.f[0])}</span>`+im('lead-st st','c-'+x.c,'webp');
+else if(x.f)pic=(x.i?im('pg b bk'+L(x.i[0]),x.i[0]):`<span class="pg b snap">${im('',x.f[1])}</span>`)+`<span class="pg a snap">${im('',x.f[0])}${x.f[1]&&x.i?im('two',x.f[1]):''}</span>`+im('lead-st st','c-'+x.c,'webp');
+else if(x.i)pic=(x.i[1]?im('pg b',x.i[1]):'')+im('pg a'+(x.i[1]?'':' one'),x.i[0])+im('lead-st st','c-'+x.c,'webp');
+else pic=im('pal st','c-'+x.b,'webp')+im('solo prop st','c-'+NPI[x.h],'webp')}
+return `<article class="card ${cls}" data-id="${id}"><button type="button" class="stage" data-open="${id}" aria-haspopup="dialog" aria-label="הסבר על ${x.h}">${pic}<span class="look">${look}</span></button><h3><a href="${PG[t==='g'?'g:'+x.h:id]}.html">${x.h}</a></h3>${t==='c'||!x.m.length?'':`<p class="mt">${x.m.join(' · ')}</p>`}${t==='g'?`<p class="d">${x.d}</p>`:''}<div class="acts">${!x.l?`<button type="button" class="sec" data-open="${id}" aria-haspopup="dialog" aria-label="איך ${t==='c'?'מכינים':'משחקים'} ${x.h}">${t==='c'?'איך מכינים':'איך משחקים'}</button>`:x.l.length>1?`<button type="button" class="btn" data-open="${id}" aria-haspopup="dialog" aria-label="להורדת ${x.h}, ${x.l.length} גרסאות">להורדה (${x.l.length})</button>`:get('להורדה',x.l[0][1],'btn','להורדת '+x.h)}${add(id,x.h)}</div></article>`};
+/* אירועים */
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+if(b=q('[data-add]')){const i=b.dataset.add;bag.includes(i)?bag.splice(bag.indexOf(i),1):bag.push(i);sync();document.querySelectorAll('.bag').forEach(g=>{g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')});$('live').textContent=bag.includes(i)?'נוסף למסיבה שלי':'הוסר מהמסיבה שלי'}
+else if(b=q('[data-open]'))show(b.dataset.open);
+else if(q('.bag')){drawBag();$('bag').showModal()}
+else if(b=q('[data-rm]')){bag.splice(bag.indexOf(b.dataset.rm),1);sync();drawBag()}
+else if(q('[data-clear]')){bag=[];ok={};sync();drawBag()}
+else if(b=q('[data-print]')){document.body.className=b.dataset.print;print()}
+else if(q('[data-x]')||e.target.tagName==='DIALOG')(q('dialog')).close()});
+document.addEventListener('change',e=>{const n=e.target.dataset.n;if(n){ok[n]=e.target.checked;save()}});
+document.body.insertAdjacentHTML('beforeend','<dialog id="dlg" aria-labelledby="dt"></dialog><dialog id="bag" aria-labelledby="bt"><div class="bagb" id="bagb"></div></dialog><p class="vh" id="live" aria-live="polite"></p>');
+sync();
+/* תנועה: אפשר לעצור הכול בכפתור, והבחירה נשמרת */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let still=RM;try{still=still||localStorage.ptStill==='1'}catch{}
+const moBtn=RM?'':'<button type="button" class="mo" data-mo aria-label="לעצור את התנועה" title="לעצור או להפעיל את התנועה"><svg class="no" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg><svg class="go" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg></button>';
+const setStill=v=>{still=v;document.documentElement.classList.toggle('still',v);document.querySelectorAll('[data-mo]').forEach(b=>b.setAttribute('aria-label',v?'להפעיל את התנועה':'לעצור את התנועה'))};
+document.addEventListener('click',e=>{if(e.target.closest('[data-mo]')){setStill(!still);try{localStorage.ptStill=still?'1':''}catch{}}});
+/* כניסה בתנועה כשמגיעים לפריט: הדפים עולים, המדבקה נדבקת והכותרת קופצת מילה אחר מילה */
+// SLOW מאריך את התנועה, HOLD הוא ההשהיה לפני שהיא מתחילה (באלפיות שנייה)
+const pops=(root=document)=>{if(still)return;let SLOW=1.55,HOLD=340;const E='cubic-bezier(.2,1.5,.4,1)',an=(e,f,d,w=0)=>e&&e.animate(f,{duration:d*SLOW,delay:HOLD+w*SLOW,easing:E,fill:'backwards'});
+// בעמודי הערכות הכניסה קצרה יותר, כי היא ממילא מחכה שהפעילות תגיע לאמצע המסך
+// הכיתוב והכפתורים שמתחת לכותרת נכנסים מיד אחריה, ולא מחכים לה גלויים על המסך
+const tail=h=>{const L=[];for(let n=h.nextElementSibling;n&&n.matches('p,.chips');n=n.nextElementSibling)L.push(n);return L};
+const follow=(h,w)=>tail(h).forEach((n,i)=>{if(!n.classList.contains('rv'))return;n.classList.remove('rv');n.animate([{transform:'translateY(16px)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:HOLD+(w+140+i*90)*SLOW,easing:'ease-out',fill:'backwards'})});
+const enter=(e,w)=>{const kit=e.matches('.stop');SLOW=kit?1.15:1.55;HOLD=kit?150:340;e.classList.remove('rv');if(e.matches('h2,h3'))follow(e,w);if(e.matches('.proom,.drow')){e.animate([{transform:'translateY(36px)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:HOLD+w*SLOW,easing:'ease-out',fill:'backwards'});return}if(e.matches('h2')){[...e.childNodes].forEach(n=>{if(n.nodeType===3)n.replaceWith(...n.data.split(/(\s+)/).map(t=>{if(!t.trim())return t;const b=document.createElement('span');b.style.display='inline-block';b.textContent=t;return b}))});[...e.children].forEach((b,i)=>an(b,[{transform:'translateY(70%) rotate(8deg) scale(.6)',opacity:0},{transform:'none',opacity:1}],620,i*85));return}
+if(e.matches('.card,.stop')){const q=t=>e.querySelector(t);an(e.querySelector('.stage'),[{transform:'translateY(70px) scale(.72) rotate(-5deg)',opacity:0},{transform:'none',opacity:1}],640,w);an(q('.pg.b'),[{transform:'translateY(120%) rotate(-40deg)'},{}],700,w+140);an(q('.pg.a'),[{transform:'translateY(130%) rotate(40deg)'},{}],720,w+240);an(q('.lead-st')||q('.solo'),[{transform:'scale(2.6) rotate(-50deg)',opacity:0},{transform:'scale(.82) rotate(8deg)',opacity:1,offset:.6},{}],620,w+430);const sn=e.querySelectorAll('.snap img:not(.two)');sn.forEach(m=>m.animate([{filter:'brightness(1.9) saturate(0) contrast(.55)'},{filter:'brightness(1.9) saturate(0) contrast(.55)',offset:.25},{filter:'none'}],{duration:1500*SLOW,delay:HOLD+(w+320)*SLOW,easing:'ease-out',fill:'backwards'}));an(q('.pal'),[{transform:'translateY(75%) scale(.8)'},{transform:'translateY(-12%) scale(1.04)',offset:.6},{}],760,w+620);[...e.children].filter(c=>!c.matches('.stage')).forEach((c,i)=>an(c,[{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}],420,w+180+i*60));return}
+an(e,[{transform:'translateY(50px) scale(.85)',opacity:0},{transform:'none',opacity:1}],600,w)};
+const pics=(e,max=1300)=>{const m=[...e.querySelectorAll('img')].filter(i=>i.getAttribute('src')&&(!i.complete||!i.naturalWidth));return m.length?Promise.race([Promise.allSettled(m.map(i=>i.decode())),new Promise(r=>setTimeout(r,max))]):Promise.resolve()};
+const io=new IntersectionObserver(L=>{let i=0;L.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||b.boundingClientRect.left-a.boundingClientRect.left).forEach(e=>{io.unobserve(e.target);const w=Math.min(9,i++)*85;pics(e.target).then(()=>enter(e.target,w))})},{rootMargin:'0px 0px -27% 0px'}),
+// פעילות בעמוד ערכה היא גדולה, אז היא מחכה עד שרובה על המסך
+ioBig=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;ioBig.unobserve(e.target);pics(e.target,700).then(()=>enter(e.target,0))}),{rootMargin:'0px 0px -40% 0px'});
+// התמונות נטענות מראש, והכניסה מחכה להן (עד שנייה), כדי שהתנועה תיראה גם בגלילה מהירה וברשת איטית
+const near=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);e.target.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')}}),{rootMargin:'2400px 0px'});
+root.querySelectorAll('main section:not(.hero) h2,.card,.stop,.how li,.grp>h3,.proom,.drow').forEach(e=>{if(e.closest('.stop')&&e.matches('h2'))return;const r=e.getBoundingClientRect();if(r.bottom<0)return;e.classList.add('rv');if(e.matches('h2,h3'))tail(e).forEach(n=>n.classList.add('rv'));(e.matches('.stop')?ioBig:io).observe(e);near.observe(e)})};
+setStill(still);
+/* מציגים את העמוד פעם אחת, כשהוא שלם. אם משהו איטי, לא מחכים יותר משנייה וחצי */
+const ready=(more=[])=>{const D=document,H=D.documentElement,im=[...D.querySelectorAll('.top img,.hero img')],w=[D.fonts.load('800 40px "Playpen Sans Hebrew"','אב'),D.fonts.load('400 18px Fredoka','אב'),D.fonts.load('600 18px Fredoka','אב'),...im.map(i=>i.decode()),...more.map(u=>{const i=new Image;i.src=u;return i.decode()})];
+return Promise.race([Promise.allSettled(w),new Promise(r=>setTimeout(r,1500))]).then(()=>{const t=location.hash&&D.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'});H.classList.replace('boot','booting');setTimeout(()=>H.classList.remove('booting'),450)})};
+/* הצל מתחת לשורה העליונה מתחזק כשהתוכן עובר מתחתיו */
+{const T=document.querySelector('.top'),f=()=>T.classList.toggle('scr',scrollY>12);addEventListener('scroll',f,{passive:true});f()}
