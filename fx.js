@@ -43,6 +43,11 @@ const fx = (() => {
       const end = performance.now() + 1500; for (let i = n0; i < P.length; i++) P[i].end = end },
     /* התפוצצות קטנה מתחת לאצבע */
     poof(X, Y, n = 16, col) { if (still) return; wake(); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(-.2, .2), v = rnd(120, 420); add({ kind: any(['star', 'star', 'dot', 'paper']), x: X, y: Y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, g: 620, drag: 1.8, life: rnd(.6, 1.15), r: rnd(8, 15), rot: rnd(0, 6), spin: rnd(-8, 8), fl: 6, col: col ? any(col) : any(PAL), fade: .5 }) } },
+    /* זיקוקים קטנים: כמה פסים עולים ונפתחים מעל הנקודה */
+    crackle(X, Y, n = 3, w = 60) { if (still) return; wake(); for (let i = 0; i < n; i++) { const d = i * .24, px = X + (n > 1 ? (i / (n - 1) - .5) * w * 2 : 0) + rnd(-8, 8), h = rnd(70, 120), up = .34, col = PAL[(i * 2) % PAL.length], c2 = any(PAL), R = rnd(130, 185);
+      add({ kind: 'spark', x: X, y: Y, vx: (px - X) / up, vy: -h / up, life: up, r: 3, trail: .05, col: '#FFC93C', wait: d, fade: .1 });
+      for (let j = 0; j < 30; j++) { const a = j / 30 * 6.283 + rnd(-.06, .06), v = R * (j % 2 ? 1 : rnd(.35, .8)); add({ kind: 'spark', x: px, y: Y - h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 90, drag: 2, life: rnd(.7, 1.15), r: rnd(1.8, 3), trail: .06, tw: 1, col: j % 3 ? col : c2, wait: d + up }) }
+      for (let j = 0; j < 4; j++) { const a = rnd(0, 6.283), v = rnd(40, 110); add({ kind: 'star', x: px, y: Y - h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 130, drag: 1.4, life: rnd(.8, 1.2), r: rnd(4, 7), spin: rnd(-6, 6), col: '#fff', wait: d + up, fade: .6 }) } } },
     /* מזרקה כלפי מעלה, למשל של הלווייתן */
     spout(X, Y, n = 26, col = ['#4FA3F7', '#BFE0FF']) { if (still) return; wake(); for (let i = 0; i < n; i++) add({ kind: 'dot', x: X, y: Y, vx: rnd(-130, 130), vy: rnd(-620, -320), g: 1100, drag: .4, life: rnd(.6, 1), r: rnd(7, 15), col: any(col), wait: i * .014 }) }
   }

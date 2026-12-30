@@ -43,7 +43,7 @@ section{padding-block:calc(var(--sec)/2)}
 .bob{animation:bob 4.6s ease-in-out infinite alternate}.bob:nth-child(2n){animation-duration:3.7s;animation-direction:alternate-reverse}@keyframes bob{from{rotate:-5deg;translate:0 -5px}to{rotate:5deg;translate:0 7px}}
 .belt{overflow-x:clip;direction:ltr;padding-bottom:26px}.belt div{display:flex;width:max-content;animation:belt 120s linear infinite}.belt:hover div{animation-play-state:paused}.belt img{width:clamp(58px,5.4vw,78px);aspect-ratio:1;object-fit:contain;margin-inline-end:clamp(26px,3.4vw,54px);flex:none}@keyframes belt{to{transform:translateX(-50%)}}
 /* כניסה בגלילה */
-.rv{opacity:0}
+.rv{opacity:0}.phd img,.phd+.lead{transition:opacity .55s ease .75s}.phd:has(.rv) img,.phd:has(.rv)+.lead{opacity:0;transition:none}
 .pop{animation:stick .55s var(--ease)}@keyframes stick{from{transform:scale(1.6) rotate(-20deg);opacity:0}}
 /* כותרת */
 /* השורה העליונה: סגול עמוק וצל רך. הצל מתחזק בגלילה */
