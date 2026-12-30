@@ -48,3 +48,8 @@
 
 .tall .pr-bar{flex-direction:row-reverse}
 @media(max-width:360px){.pr-bar{inset:auto 6px 8px;gap:4px}.pr-bar button,.pr-bar .get{font-size:14px;padding:0 10px!important;gap:5px}.pr-bar .get svg{width:16px;height:16px}}
+/* כרטיס עומד על השולחן עם הלוגו */
+.pr-card{position:absolute;left:67%;top:72%;width:13%;aspect-ratio:2.5;display:grid;place-items:center;background:linear-gradient(#fff,#F4EEE8);border-radius:3px;transform:perspective(260px) rotateX(16deg);transform-origin:50% 100%;box-shadow:0 5px 5px -2px rgba(40,20,10,.38),0 12px 14px -4px rgba(40,20,10,.3)}
+.pr-card img{position:static;width:86%;height:auto}@media(max-width:900px){.pr-card{left:62.3%;top:66%;width:11%}}@media(max-width:640px){.pr-card{left:60%;top:63%}}.tall .pr-card{left:var(--cl,50.5%);top:82.5%;width:14.5%}
+/* הדלת מעל האורחים, ומגיבה ללחיצה רק בחלק שרואים מעל השולחן */
+.pr-hole{z-index:0;clip-path:inset(0 0 62% 0)}.pr-door{z-index:1;clip-path:inset(-20% -500px 62% -500px)}.proom.open .pr-hole{cursor:pointer}

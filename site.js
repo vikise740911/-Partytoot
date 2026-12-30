@@ -9,10 +9,12 @@ const KN={pir:'פיראטים',fai:'פיות',spa:'חלל',coo:'ילדים מב�
 const tk=id=>{const[t,k]=id.split(':');return t==='g'?(G[k].l?G[k].i[0].slice(0,3):NPI[G[k].h]):t==='c'?'':k};
 const kn=k=>k==='paj'?KN[k]:'יום הולדת '+KN[k];
 const NPI={'דייג הפתעות':'fish','נחש מה ההפתעה':'gift','משחק השוקולד':'choc','מרוץ הכדור':'ball'};
+const LS={'p:pir':'pir1','p:fai':'fai2','p:coo':'coo1','p:paj':'pjb1','h:pir':'pir3','h:fai':'fai5'};
 const mins=m=>{const x=(m||[]).find(s=>s.includes('דקות'));return x?Math.max(...x.match(/\d+/g)):0};
 const item=id=>{const[t,k]=id.split(':');
 if(t==='b'){const b=B[k];return{h:'בינגו '+b.n,m:['כ־25 דקות','32 כרטיסים'],min:25,l:[['להורדה',b.f]],pic:`img/c-${k}0.webp`,d:'בכל משחק 32 כרטיסים שונים, 30 ציורים בפתקיות לגזירה ודף מעקב למי שמנהל את המשחק.',n:['דפי המשחק, מודפסים, רצוי על דף עבה','מספריים','קערה לפתקיות','טוש או מטבעות לסימון, לכל ילד'],p:['גוזרים את הכרטיסים ואת הפתקיות.','מכניסים את הפתקיות לקערה.'],g:['כל ילד מקבל כרטיס.','ילד או ילדת יום ההולדת מוציאים פתק ומראים לכולם.','מי שהציור אצלו מסמן אותו בכרטיס.','מי שמסמן ראשון את כל הכרטיס צועק בינגו!'],med:[`img/${k}-bingo.jpg`,`img/${k}-bingo2.jpg`]}}
 if(t==='g'){const x=G[k];return{...x,min:mins(x.m),pic:x.f?`img/${x.f[0]}.jpg`:x.l?`img/${x.i[0]}.jpg`:`img/c-${NPI[x.h]}.webp`,med:x.f||x.l?[...(x.f||[]),...(x.i||[])].map(i=>`img/${i}.jpg`):null}}
+if(t==='p'||t==='h'){const p=t==='p',x=G[p?0:1],s={paj:"פיג'מות"}[k]||KN[k],M='img/';return{...x,f:0,i:0,s,h:x.h+' '+s,min:mins(x.m),l:[['להורדה',x.l.find(l=>l[0]===({coo:'מבשלים'}[k]||s))[1]]],pic:`img/c-${LS[id]}.webp`,pp:p?[`img/${k}-parcel.jpg`,`${M}${k}-parcel2.jpg`]:[`${M}${k}-hunt-a.jpg`,`${M}${k}-hunt-b.jpg`],med:p?[`img/${k}-parcel.jpg`,`${M}${k}-parcel2.jpg`]:[`${M}${k}-hunt-a.jpg`,`${M}${k}-hunt-b.jpg`,`${M}${k}-hunt-c.jpg`,`img/gm-hunt${k==='pir'?2:''}.jpg`]}}
 if(t==='c'){const x=K.find(c=>c.k===k);return{...x,p:null,ph:1,pic:`img/${x.v?x.v[0]:'cr-'+k}.jpg`}}
 if(t==='k')return{h:kn(k),m:['שעתיים וחצי'],kit:1,l:T[k].stops.flatMap(s=>s[4]),pic:`img/c-${KS[k]}0.webp`};
 return{h:'קישוטי '+KN[k],m:[],l:[...T[k].stops[0][4],...T[k].stops.at(-1)[4]],pic:`img/st-${T[k].s}.png`}};
@@ -38,6 +40,7 @@ $('dlg').showModal();$('dlg').scrollTop=0;$('dt').focus({preventScroll:true})};
 /* הכרטיס האחיד */
 const card=(id,cls='')=>{const x=item(id),[t,k]=id.split(':');let pic,look='הצצה והסבר';
 if(t==='b')pic=`<img class="pg b${/pir|spa|coo/.test(k)?'':' l'}" src="img/${k}-bingo2.jpg" alt="" loading="lazy"><img class="pg a" src="img/${k}-bingo.jpg" alt="" loading="lazy"><img class="lead-st st" src="${x.pic}" alt="" loading="lazy">`;
+else if(t==='p'||t==='h')pic=`<img class="pg b" src="${x.pp[1]}" alt="" loading="lazy"><img class="pg a" src="${x.pp[0]}" alt="" loading="lazy"><img class="lead-st st" src="${x.pic}" alt="" loading="lazy">`;
 else if(t==='c')pic=`<img class="ph" src="${x.pic}" alt="" loading="lazy">${x.v||x.b?`<img class="ph bf" src="img/${x.v?x.v[1]:'cr-b-'+k}.jpg" alt="" loading="lazy">`:''}<span class="say">הייתי ${x.w}</span>`;
 else if(t==='g'){const im=(c,n,x='jpg')=>`<img class="${c}" src="img/${n}.${x}" alt="" loading="lazy">`,L=n=>/truth|rocks/.test(n)?' l':'';
 /* צילום אמיתי בראש, הדף להדפסה מאחוריו ודמות מלפנים. בלי צילום: שני דפים ודמות. בלי דפים: חפץ, ודמות שמציצה מאחוריו */
@@ -45,7 +48,7 @@ if(x.tri)pic=im('pg b bk l',x.i[0])+`<span class="pg c snap">${im('',x.f[1])}</s
 else if(x.f)pic=(x.i?im('pg b bk'+L(x.i[0]),x.i[0]):`<span class="pg b snap">${im('',x.f[1])}</span>`)+`<span class="pg a snap">${im('',x.f[0])}${x.f[1]&&x.i?im('two',x.f[1]):''}</span>`+im('lead-st st','c-'+x.c,'webp');
 else if(x.i)pic=(x.i[1]?im('pg b',x.i[1]):'')+im('pg a'+(x.i[1]?'':' one'),x.i[0])+im('lead-st st','c-'+x.c,'webp');
 else pic=im('pal st','c-'+x.b,'webp')+im('solo prop st','c-'+NPI[x.h],'webp')}
-return `<article class="card ${cls}" data-id="${id}"><button type="button" class="stage" data-open="${id}" aria-haspopup="dialog" aria-label="הסבר על ${x.h}">${pic}<span class="look">${look}</span></button><h3><a href="${PG[t==='g'?'g:'+x.h:id]}.html">${x.h}</a></h3>${t==='c'||!x.m.length?'':`<p class="mt">${x.m.join(' · ')}</p>`}${t==='g'?`<p class="d">${x.d}</p>`:''}<div class="acts">${!x.l?`<button type="button" class="sec" data-open="${id}" aria-haspopup="dialog" aria-label="איך ${t==='c'?'מכינים':'משחקים'} ${x.h}">${t==='c'?'איך מכינים':'איך משחקים'}</button>`:x.l.length>1?`<button type="button" class="btn" data-open="${id}" aria-haspopup="dialog" aria-label="להורדת ${x.h}, ${x.l.length} גרסאות">להורדה (${x.l.length})</button>`:get('להורדה',x.l[0][1],'btn','להורדת '+x.h)}${add(id,x.h)}</div></article>`};
+return `<article class="card ${cls}" data-id="${id}"><button type="button" class="stage" data-open="${id}" aria-haspopup="dialog" aria-label="הסבר על ${x.h}">${pic}<span class="look">${look}</span></button><h3><a href="${PG[t==='p'?'g:חבילה עוברת':t==='h'?'g:חפש את המטמון':t==='g'?'g:'+x.h:id]}.html">${x.s||x.h}</a></h3>${t==='c'||!x.m.length?'':`<p class="mt">${x.m.join(' · ')}</p>`}${t==='g'?`<p class="d">${x.d}</p>`:''}<div class="acts">${!x.l?`<button type="button" class="sec" data-open="${id}" aria-haspopup="dialog" aria-label="איך ${t==='c'?'מכינים':'משחקים'} ${x.h}">${t==='c'?'איך מכינים':'איך משחקים'}</button>`:x.l.length>1?`<button type="button" class="btn" data-open="${id}" aria-haspopup="dialog" aria-label="להורדת ${x.h}, ${x.l.length} גרסאות">להורדה (${x.l.length})</button>`:get('להורדה',x.l[0][1],'btn','להורדת '+x.h)}${add(id,x.h)}</div></article>`};
 /* אירועים */
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
 if(b=q('[data-add]')){const i=b.dataset.add;bag.includes(i)?bag.splice(bag.indexOf(i),1):bag.push(i);sync();document.querySelectorAll('.bag').forEach(g=>{g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')});$('live').textContent=bag.includes(i)?'נוסף למסיבה שלי':'הוסר מהמסיבה שלי'}

@@ -145,3 +145,5 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 @media(hover:hover){button.gi:hover .gp,a.gi:hover .gp{box-shadow:0 10px 26px rgba(42,24,64,.26)}button.gi:hover .hand,a.gi:hover .hand{color:var(--purple);text-decoration:underline;text-underline-offset:4px}}
 .still .gp img{animation:none}
 @media(max-width:820px){.gl{grid-template-columns:repeat(23,1fr);gap:4px 0;margin-top:18px}.gs{grid-column:span 14}.gs:nth-child(2),.gs:nth-child(4){grid-column:span 8}.gs:nth-child(1){margin-inline-end:0}.gs:nth-child(2){grid-column:16/-1}.gs:nth-child(3){order:2;grid-column:10/-1}.gs:nth-child(5){display:none}.gi .hand{font-size:14px}}
+/* מסך גדול: השורה העליונה מתרחבת יחד עם הפתיחה */
+@media(min-width:1600px){.top .w{max-width:min(1760px,90vw)}}
