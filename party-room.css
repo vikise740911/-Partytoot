@@ -11,13 +11,13 @@
 .pr-wood{position:absolute;inset:0;width:100%;height:100%}.pr-post{position:absolute;left:50%;top:18.5%;width:86%;height:auto!important;translate:-50% 0;box-shadow:0 1px 3px rgba(20,8,30,.45)}
 .pr-post.wide{width:97%;top:22%}.pr-edge{position:absolute;top:0;bottom:0;left:100%;width:11px;background:linear-gradient(90deg,#0003,#0006) var(--dc,#5b2f18);transform-origin:0 50%;transform:rotateY(90deg)}
 .pr-sh{position:absolute;inset:0;background:linear-gradient(90deg,#12061f88,#12061f22);opacity:0;transition:opacity .9s}
-.pr-door.ajar .pr-leaf{transform:rotateY(-17deg)}.proom.open .pr-leaf{transform:rotateY(-79deg)}.proom.open .pr-sh{opacity:1}.pr-door:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:4px}
-.proom.open .pr-door{width:0!important;perspective-origin:calc(var(--lw)*.5) 38%}.proom.open .pr-leaf{width:var(--lw);right:auto}
+.pr-door.ajar .pr-leaf{transform:rotateY(-17deg)}:is(.proom,.pr-old).open .pr-leaf{transform:rotateY(-79deg)}:is(.proom,.pr-old).open .pr-sh{opacity:1}.pr-door:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:4px}
+:is(.proom,.pr-old).open .pr-door{width:0!important;perspective-origin:calc(var(--lw)*.5) 38%}:is(.proom,.pr-old).open .pr-leaf{width:var(--lw);right:auto}
 .pr-sun{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 30%,#fff9,#fff0);pointer-events:none}
 /* האורחים שמציצים ונכנסים */
 .pr-g{position:absolute;bottom:3%;width:62%;aspect-ratio:1;background-size:300% 100%;background-position:calc(var(--i)*50%) 0;transition:translate .7s cubic-bezier(.25,1.5,.45,1);cursor:pointer}
 .pr-g:nth-child(1){left:-6%;bottom:22%;translate:-115% 0;transition-delay:.12s;width:56%}.pr-g:nth-child(2){left:44%;bottom:19%;translate:125% 0;transition-delay:.24s;width:58%}.pr-g:nth-child(3){left:17%;translate:0 120%;transition-delay:.38s;width:68%}
-.ajar~.x{}.proom.open .pr-g{translate:0 0}.pr-room:has(.ajar) .pr-g:nth-child(2){translate:26% 0;transition-delay:.1s}
+.ajar~.x{}:is(.proom,.pr-old).open .pr-g{translate:0 0}.pr-room:has(.ajar) .pr-g:nth-child(2){translate:26% 0;transition-delay:.1s}
 /* הדגלים */
 .pr-flags{position:absolute;inset:0 0 auto;height:var(--gh,120px);z-index:3;pointer-events:none;filter:drop-shadow(0 7px 5px rgba(20,8,40,.28))}.pr-flags canvas,.pr-flags svg{position:absolute;left:0;top:0;pointer-events:none}.pr-flags svg{width:100%;height:100%;overflow:visible}
 /* השולחן */
@@ -32,7 +32,7 @@
 .pr-it[data-i=cup] .pr-top{z-index:2}.pr-fizz{position:absolute;left:14%;width:48%;top:44%;bottom:6%;pointer-events:none}.pr-fizz i{position:absolute;bottom:0;border-radius:50%;background:#fff;box-shadow:0 0 2px #fff}
 /* להבות */
 .pr-fl{position:absolute;width:0;height:0;pointer-events:none;transform:rotate(var(--lean,0deg))}.pr-fl b{position:absolute;left:calc(var(--u)*-.32);bottom:0;width:calc(var(--u)*.64);height:calc(var(--u)*1.5);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(60% 46% at 50% 76%,#fff 0 30%,#FFE98A 55%,#FFB52E 80%,#FF8A1E00 100%);box-shadow:0 0 calc(var(--u)*.9) calc(var(--u)*.22) #ffb84a88;transform-origin:50% 100%;animation:prfl .34s ease-in-out infinite alternate;transition:scale .22s,opacity .22s}.pr-fl:nth-of-type(2n) b{animation-duration:.27s;animation-delay:-.13s}.pr-fl:nth-of-type(3n) b{animation-duration:.41s;animation-delay:-.2s}
-@keyframes prfl{from{transform:scale(.94,.92) rotate(-3deg)}to{transform:scale(1.05,1.12) rotate(3deg)}}.proom.out .pr-fl b{scale:0;opacity:0;animation:none}
+@keyframes prfl{from{transform:scale(.94,.92) rotate(-3deg)}to{transform:scale(1.05,1.12) rotate(3deg)}}:is(.proom,.pr-old).out .pr-fl b{scale:0;opacity:0;animation:none}
 .pr-smoke{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(#fffc,#fff0 70%);opacity:0}
 /* האור נכבה, והנרות מאירים */
 .pr-dim,.pr-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}.pr-dim{z-index:4;background:#170a3a;mix-blend-mode:multiply}.pr-glow{z-index:5;background:radial-gradient(42% 46% at var(--gx,30%) var(--gy,42%),#ffb347cc,#ff9a3c55 45%,#ff9a3c00 75%);mix-blend-mode:screen}.dark .pr-dim{opacity:.74}.dark .pr-glow{opacity:.8}
@@ -52,4 +52,7 @@
 .pr-card{position:absolute;left:67%;top:72%;width:13%;aspect-ratio:2.5;display:grid;place-items:center;background:linear-gradient(#fff,#F4EEE8);border-radius:3px;transform:perspective(260px) rotateX(16deg);transform-origin:50% 100%;box-shadow:0 5px 5px -2px rgba(40,20,10,.38),0 12px 14px -4px rgba(40,20,10,.3)}
 .pr-card img{position:static;width:86%;height:auto}@media(max-width:900px){.pr-card{left:62.3%;top:66%;width:11%}}@media(max-width:640px){.pr-card{left:60%;top:63%}}.tall .pr-card{left:var(--cl,50.5%);top:82.5%;width:14.5%}
 /* הדלת מעל האורחים, ומגיבה ללחיצה רק בחלק שרואים מעל השולחן */
-.pr-hole{z-index:0;clip-path:inset(0 0 62% 0)}.pr-door{z-index:1;clip-path:inset(-20% -500px 62% -500px)}.proom.open .pr-hole{cursor:pointer}
+.pr-hole{z-index:0;clip-path:inset(0 0 62% 0)}.pr-door{z-index:1;clip-path:inset(-20% -500px 62% -500px)}:is(.proom,.pr-old).open .pr-hole{cursor:pointer}
+
+/* בזמן שהחדר החדש נבנה מוסתר, הדלת והאור שלו מתאפסים בלי תנועה. החדר הישן לא זז */
+.swap .pr-in:not(.pr-old),.swap .pr-in:not(.pr-old) *{transition:none!important}.pr-old{pointer-events:none}

@@ -16,7 +16,8 @@ const partyRoom = (el, cb = {}) => {
     ? `<button type="button" class="pr-it pr-cake" data-i="cake" aria-label="עוגה עם ההדפס. לחיצה מכבה את האור ואת הנרות"><img src="${D}cake.webp" alt="" draggable="false"><img class="pr-print" alt="" draggable="false">${'<i class="pr-fl"><b></b></i>'.repeat(7)}</button>`
     : `<button type="button" class="pr-it" data-i="${k}" aria-label="${k === 'cup' ? 'כוס לימונדה' : 'קאפקייק עם עיגול'}"><span class="pr-top"><i></i><b><img alt="" draggable="false"><img alt="" draggable="false"></b></span><img class="pr-ph" src="${D}${src(k)}.webp" alt="" draggable="false">${k === 'cup' ? '<span class="pr-fizz"></span>' : ''}</button>`).join('')}</div></div>
   <div class="pr-flags" aria-hidden="true"></div><i class="pr-dim"></i><i class="pr-glow"></i></div>`;
-  const inn = q('.pr-in'), room = q('.pr-room'), door = q('.pr-door'), leaf = q('.pr-leaf'), cake = q('.pr-cake'), fl = qa('.pr-fl'), tb = q('.pr-table'), stage = q('.pr-stage');
+  qa('img').forEach(i => i.decoding = 'sync');
+  const inn = q('.pr-in'); inn.style.zIndex = 1; const room = q('.pr-room'), door = q('.pr-door'), leaf = q('.pr-leaf'), cake = q('.pr-cake'), fl = qa('.pr-fl'), tb = q('.pr-table'), stage = q('.pr-stage');
 
   /* ---- הבמה ממלאת את המסגרת בכל גודל. בטלפון רואים את העוגה, והדלת מתקרבת אליה ---- */
   let tall = null, SW = 0;
@@ -42,25 +43,36 @@ const partyRoom = (el, cb = {}) => {
   const homo = (w, h, [a, b, c, d]) => { const sx = a[0] - b[0] + c[0] - d[0], sy = a[1] - b[1] + c[1] - d[1], x1 = b[0] - c[0], x2 = d[0] - c[0], y1 = b[1] - c[1], y2 = d[1] - c[1], D = x1 * y2 - x2 * y1, g = (sx * y2 - x2 * sy) / D, i = (x1 * sy - sx * y1) / D; const m = [b[0] - a[0] + g * b[0], d[0] - a[0] + i * d[0], a[0], b[1] - a[1] + g * b[1], d[1] - a[1] + i * d[1], a[1], g, i, 1]; return `matrix3d(${[m[0] / w, m[3] / w, 0, m[6] / w, m[1] / h, m[4] / h, 0, m[7] / h, 0, 0, 1, 0, m[2], m[5], 0, 1].map(v => +v.toFixed(8)).join()})` };
 
   /* ---- טעינה והחלפת נושא ---- */
-  const list = x => [x + '-room', x + '-leaf', x + '-table', x + '-ch', x + '-post'].map(n => D + n + '.webp').concat(`img/dc-${x}-c.webp`);
-  const got = {}, load = x => got[x] || (got[x] = Promise.all(list(x).map(u => new Promise(r => { const i = new Image; i.onload = i.onerror = r; i.src = u }))));
-  let variant = 'c', no = 0;
+  const list = x => [x + '-room', x + '-leaf', x + '-table', x + '-ch', x + '-post'].concat([0, 1, 2, 3, 4, 5].map(n => x + n)).map(n => D + n + '.webp').concat(`img/dc-${x}-c.webp`, [0, 1, 2].map(n => FLG[x + n] ));
+  const keep = [], got = {}, load = x => got[x] || (got[x] = Promise.all(list(x).map(u => { const i = new Image; i.src = u; keep.push(i); return i.decode().catch(() => { }) })));
+  let variant = 'c';
   const dress = x => {
     th = x; variant = 'c'; el.dataset.t = x; q('.pr-bg').src = D + x + '-room' + '.webp'; q('.pr-wood').src = D + x + '-leaf.webp'; q('.pr-cloth').src = D + x + '-table.webp'; q('.pr-post').src = D + x + '-post.webp'; q('.pr-post').classList.toggle('wide', 'fai spa coo'.includes(x)); q('.pr-print').src = `img/dc-${x}-c.webp`;
     q('.pr-guests').innerHTML = [0, 1, 2].map(i => `<span class="pr-g" style="--i:${i};background-image:url(${D}${x}-ch.webp)"></span>`).join('');
     ['cc0', 'cc1', 'cc2', 'cc3', 'cup'].forEach((k, i) => { const m = q(`[data-i=${k}]`).querySelectorAll('.pr-top img'), a = [1, 2, 3, 0, 5][i], b = [4, 5, 0, 2, 1][i]; m[0].src = D + x + a + '.webp'; m[1].src = D + x + b + '.webp' })
   };
-  const hang = x => { flags?.(); const f = q('.pr-flags'); f.innerHTML = ''; flags = garland(f, [x + '0', x + '2', x + '1'], { span: W => W < 330 ? W : W / 2, w: () => Math.max(34, Math.min(60, el.clientHeight * .122)), sag: () => el.clientHeight * .03, rope: '#fff' }) };
+  const hang = x => { const f = q('.pr-flags'); f.innerHTML = ''; flags = garland(f, [x + '0', x + '2', x + '1'], { span: W => W < 330 ? W : W / 2, w: () => Math.max(34, Math.min(60, el.clientHeight * .122)), sag: () => el.clientHeight * .03, rope: '#fff' }) };
+  const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  /* החלפת נושא: החדר הישן נשאר שלם מאחור, עם הדגלים שלו, והחדש נבנה מוסתר ונפתח מעליו בעיגול.
+     לחיצה בזמן מעבר מזרזת אותו, והבחירה האחרונה באה אחריו */
+  let busy = false, want = null, run = null;
   const setT = async (x, from) => {
-    const me = ++no; el.classList.add('load'); await load(x); if (me !== no) return; el.classList.remove('load'); relight(0); swing(false);
-    if (!th || still) { dress(x); lay(); hang(x); if (!th || !still) enter(); return }
-    // הנושא החדש נפתח כעיגול מתוך העיגול שנלחץ
-    const old = inn.cloneNode(true); old.classList.add('pr-old'); old.querySelector('.pr-flags').remove(); old.querySelectorAll('button').forEach(b => { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true') });
-    const r = el.getBoundingClientRect(), X = from ? from[0] - r.left : r.width / 2, Y = from ? Math.max(0, from[1] - r.top) : 0, R = Math.hypot(Math.max(X, r.width - X), r.height - Y) + 20; dress(x); await Promise.all([q('.pr-bg').decode(), q('.pr-cloth').decode()].map(p => p.catch(() => { })));
-    if (me !== no) return; el.prepend(old); inn.style.zIndex = 1; inn.animate([{ clipPath: `circle(0px at ${X}px ${Y}px)` }, { clipPath: `circle(${R}px at ${X}px ${Y}px)` }], { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.finally(() => old.remove()); hang(x); setTimeout(enter, 260)
+    want = [x, from]; run?.updatePlaybackRate(2.6); if (busy) return; busy = true;
+    while (want) { const [y, f] = want; want = null; await load(y); if (!want && y !== th) await swap(y, f) }
+    busy = false
+  };
+  const swap = async (x, from) => {
+    if (!th || still) { const first = !th; flags?.(); relight(0); swing(false); dress(x); lay(); hang(x); if (first) enter(); return }
+    const old = inn.cloneNode(true), fl0 = flags, live = q('.pr-flags'); old.classList.add('pr-old'); ['dark', 'out', 'open'].forEach(c => old.classList.toggle(c, el.classList.contains(c))); old.dataset.t = th; old.inert = true; old.style.zIndex = 0;
+    // הכול באותו רגע: הדגלים החיים עוברים לחדר הישן, והחדש מוסתר לפני שהוא משתנה
+    const r = el.getBoundingClientRect(), X = from ? from[0] - r.left : r.width / 2, Y = from ? Math.max(0, from[1] - r.top) : 0, R = Math.hypot(Math.max(X, r.width - X), r.height - Y) + 20, shut = `circle(0px at ${X}px ${Y}px)`;
+    inn.style.clipPath = shut; live.replaceWith(live.cloneNode(false)); old.querySelector('.pr-flags').replaceWith(live); el.append(old);
+    el.classList.add('swap'); relight(0); swing(false); dress(x); lay(); hang(x); await frame(); el.classList.remove('swap');
+    run = inn.animate([{ clipPath: shut }, { clipPath: `circle(${R}px at ${X}px ${Y}px)` }], { duration: 800, easing: 'cubic-bezier(.45,0,.25,1)' }); inn.style.clipPath = ''; enter(true); if (want) run.updatePlaybackRate(2.6);
+    await run.finished.catch(() => { }); run = null; old.remove(); fl0?.()
   };
   /* הדברים נוחתים על השולחן */
-  const enter = () => { if (still) return; ['cake', 'cc0', 'cup', 'cc1', 'cc2', 'cc3'].forEach((k, i) => drop(q(`[data-i=${k}]`), 150 + i * 5, 120 + i * 95)) };
+  const enter = again => { if (still) return; ['cake', 'cc0', 'cup', 'cc1', 'cc2', 'cc3'].slice(+!!again).forEach((k, i) => drop(q(`[data-i=${k}]`), 150 + i * 5, (again ? 260 : 120) + i * 95)) };
   const shad = k => q(`[data-s=${k}]`);
   const drop = (e, h, d = 0) => { const T = 620, K = [], N = 14; for (let i = 0; i <= N; i++) { const u = i / N; K.push({ transform: `translateY(${-h * (1 - u * u)}px) rotate(${(1 - u) * 5}deg)`, offset: u * .5, opacity: Math.min(1, u * 3) }) } K.push({ transform: 'scale(1.07,.9)', offset: .58 }, { transform: 'translateY(-7%) scale(.97,1.04)', offset: .72 }, { transform: 'scale(1.025,.97)', offset: .86 }, { transform: 'none', offset: 1 }); e.animate(K, { duration: T * 1.5, delay: d, fill: 'backwards' }); shad(e.dataset.i)?.animate([{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 1 }], { duration: T * 1.5, delay: d, fill: 'backwards' }) };
 
@@ -99,7 +111,7 @@ const partyRoom = (el, cb = {}) => {
       e.animate(K, { duration: 900 }).finished.finally(() => e.classList.remove('up')); shad(k).style.opacity = ''; shad(k).animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1, offset: .7 }, { opacity: 1 }], { duration: 900 }); setTimeout(() => { if (k === 'cup') fizz(); else { const r = e.getBoundingClientRect(); fx.poof(r.left + r.width / 2, r.bottom - 8, 12) } }, 620) };
     e.onclick = () => { if (e._far) return; pick('circ'); hop(e) }
   });
-  q('.pr-flags').addEventListener('pointerdown', () => pick('flags')); const pick = f => cb.pick?.(f);
+  el.addEventListener('pointerdown', e => { if (e.target.closest('.pr-flags')) pick('flags') }); const pick = f => cb.pick?.(f);
   el.addEventListener('pointermove', e => { const f = q('.pr-flags canvas'); if (f?._h) pick('flags') }, { passive: true });
 
   new ResizeObserver(() => { lay() }).observe(el);

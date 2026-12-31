@@ -95,3 +95,19 @@ document.addEventListener('click', e => { const q = s => e.target.closest(s); le
   if (b = q('[data-add]')) { if (still || b.getAttribute('aria-pressed') !== 'true') return; const g = [...document.querySelectorAll('.bag')].find(x => x.offsetWidth), r = b.getBoundingClientRect(), z = g?.getBoundingClientRect(); fx.poof(r.left + r.width / 2, r.top + r.height / 2, 10, ['#FFC93C']); if (!z || b.closest('dialog')) return; const m = document.createElement('img'); m.src = item(b.dataset.add).pic; m.className = 'tobag'; m.alt = ''; document.body.append(m); const dx = z.left + z.width / 2 - r.left, dy = z.top + z.height / 2 - r.top; m.style.left = r.left - 20 + 'px'; m.style.top = r.top - 20 + 'px'; m.animate([{ transform: 'scale(.3)' }, { transform: `translate(${dx * .25}px,${dy * .25 - 120}px) scale(1.25) rotate(-20deg)`, offset: .4 }, { transform: `translate(${dx}px,${dy}px) scale(.2) rotate(200deg)`, opacity: .6 }], { duration: 850, easing: 'cubic-bezier(.4,0,.4,1)' }).onfinish = () => m.remove(); return }
   if (q('a.btn[target]')) return fx.poof(e.clientX, e.clientY, 18);
   if (q('.pur') && !q('a,button,select,label,input,.play,p,h2,h3')) fx.poof(e.clientX, e.clientY, 16) });
+
+/* בעמודי הערכות זה עובד גם במחשב. בטלפון ובטאבלט אין עכבר: הכרטיס שמגיע לאמצע המסך מגיב כמו במעבר עכבר. הדמות זזה והדפים נפתחים קצת,
+   כרטיס אחד בכל פעם, ושוב מדי כמה שניות כל עוד הוא במרכז. ליצירות ולפעילויות בערכות יש הנפשה משלהן */
+if (matchMedia('(hover:none)').matches || document.documentElement.dataset.kit) addEventListener('DOMContentLoaded', () => {
+  const seen = new Map, REST = 5200, IN = 1900, wake = (t, fresh) => seen.set(t, performance.now() + (fresh ? IN : 250)), io = new IntersectionObserver(E => E.forEach(e => { const t = e.target; if (!e.isIntersecting) { seen.delete(t); t.classList.remove('near') } else wake(t, t.closest('.rv')) }), { rootMargin: '-24% 0px -24% 0px', threshold: .55 });
+  document.querySelectorAll('.stage:not(.sc),a.mini').forEach(t => t.closest('#craft') || t.closest('.dcard') || io.observe(t));
+  let free = 0;
+  setInterval(() => {
+    const now = performance.now(); if (still || document.hidden || now < free || document.querySelector('dialog[open]')) return;
+    for (const [t, at] of seen) {
+      if (t.closest('.rv')) { wake(t, 1); continue } if (now < at) continue;
+      const c = t.querySelector('.lead-st,.solo,.pi .st'), pal = t.querySelector('.pal'); t.classList.add('near'); if (c) act(c); if (pal) setTimeout(() => move(pal, 'peek'), 90);
+      setTimeout(() => t.classList.remove('near'), 1500); seen.set(t, now + REST); free = now + 750; break
+    }
+  }, 200)
+});

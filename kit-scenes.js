@@ -48,7 +48,7 @@ const scene = (() => {
     truth: () => `${im('fill br', 'gm-truth.jpg')}${['T', 'D'].map((c, i) => `<button type="button" class="td td${i}" data-c="${c === 'T' ? 't' : 'd'}" aria-label="לפתוח קלף: ${c === 'T' ? 'אמת' : 'חובה'}"><span>${im('', `kit/paj-${c}.webp`)}<i class="${c}">${im('', `kit/paj-${c === 'T' ? 't' : 'd'}0.webp`)}</i></span></button>`).join('')}`,
     mask: () => `${im('fill', 'kit/paj-wall.webp')}${im('shp', 'paj-mask.jpg')}<div class="tdy">${im('', 'c-ted.webp')}${MASK}<span class="zz" aria-hidden="true"><b>z</b><b>z</b><b>Z</b></span></div>${pill('לילה טוב, דובי')}`
   };
-  const photo = { hat: ['kd-hat.jpg', '50% 30%'], wand: ['kd-wand.jpg', '34% 50%'], pizza: ['cr-pizza.jpg', '50% 55%'], rocket: ['ph-rocket.jpg', '50% 42%'], alien: ['cr-alien.jpg', '50% 50%'] };
+  const photo = { hat: ['kd-hat.jpg', '50% 30%'], wand: ['kd-wand.jpg', '34% 50%'], pizza: ['cr-pizza.jpg', '50% 55%'], rocket: ['kit/spa-rocketw.webp', '50% 50%'], alien: ['cr-alien.jpg', '50% 50%'] };
   const ph = c => `<div class="half" data-fun="${c}">${im('fill br', photo[c][0], `style="object-position:${photo[c][1]}"`)}</div>`;
 
   const W = {
@@ -64,8 +64,8 @@ const scene = (() => {
       const next = () => { cur = left.pop(); c.forEach(b => b.classList.toggle('hit', +b.dataset.i === cur)); if (cur === undefined) return; si.style.backgroundPosition = `${(2.8 + 32.4 * (cur % 3)) / .702}% ${(3.4 + 48.4 * (cur / 3 | 0)) / .554}%`; an(s, [{ transform: 'translateY(60%) rotate(24deg) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], 480, { easing: E }) };
       const reset = () => { c.forEach(b => b.classList.remove('on')); left = [4, 1, 3, 5, 0, 2].sort(() => Math.random() - .5); busy = 0; next() };
       el.style.setProperty('--mk', `url(${new URL(`img/c-${ST}.webp`, document.baseURI)})`);
-      const hit = b => { if (busy || b.classList.contains('on')) return; if (+b.dataset.i !== cur) return nope(s); b.classList.add('on'); b.classList.remove('hit'); if (left.length) setTimeout(next, 350); else { busy = 1; cur = -1; const r = el.getBoundingClientRect(); fx.boom(r.left + r.width / 2, r.top + r.height * .6, KSN[k], .9); setTimeout(reset, 2600) } };
-      c.forEach(b => b.onclick = () => hit(b)); reset(); return () => hit(c[cur])
+      const hit = b => { if (busy || b.classList.contains('on')) return; if (+b.dataset.i !== cur) return nope(s); b.classList.add('on'); b.classList.remove('hit'); if (left.length) setTimeout(next, 350); else { busy = 1; cur = -1; const r = el.getBoundingClientRect(); if (el.dataset.mine) fx.boom(r.left + r.width / 2, r.top + r.height * .6, KSN[k], .9); setTimeout(reset, 2600) } };
+      c.forEach(b => b.onclick = () => hit(b)); reset(); const f = () => busy || hit(c[cur]); f.rest = 2300; return f
     },
     parcel(el) {
       const L = [...el.querySelectorAll('.ly')], T = [...el.querySelectorAll('.tk')], g = el.querySelector('.gf'), z = el.querySelector('.prz'), b = el.querySelector('.hint'); let n = 0, tm = 0;
@@ -84,7 +84,7 @@ const scene = (() => {
       const C = [...el.querySelectorAll('.cu')], z = el.querySelector('.chs'), b = el.querySelector('.hint'); let n = 0;
       const go = () => { C.forEach(c => c.classList.remove('show')); if (n < 3) { C[n].classList.add('show'); n++; b.textContent = n < 3 ? 'לרמז הבא' : 'לפתוח את האוצר'; return } n = 0; b.textContent = 'לפתוח רמז'; move(z, 'hop'); const [x, y] = mid(z); fx.spout(x, y - 10, 34, ['#FFC93C', '#FFE48A', '#F3A81C']); setTimeout(() => fx.poof(x, y - 40, 20, ['#FFC93C', '#fff']), 260) };
       b.onclick = go; C.forEach((c, i) => c.onclick = () => { if (c.classList.contains('show')) return go(); n = i; go() }); z.onclick = () => { n = 3; go() };
-      return async () => { go(); await wait(2200); if (!el.dataset.mine) { C[0].classList.remove('show'); n = 0; b.textContent = 'לפתוח רמז' } }
+      return async () => { go(); await wait(2400); if (!el.dataset.mine) C.forEach(c => c.classList.remove('show')) }
     },
     cake(el, k) {
       const c = el.querySelector('.cz'), F = [...el.querySelectorAll('.fm')], b = el.querySelector('.hint'); let lx = 0, lt = 0, busy = 0;
@@ -95,7 +95,8 @@ const scene = (() => {
         await wait(still ? 0 : 380); el.classList.remove('dark'); const r = c.getBoundingClientRect(); fx.boom(r.left + r.width / 2, r.top + r.height * .35, KSN[k], .8); await wait(500); busy = 0
       };
       b.onclick = c.onclick = blow; c.onpointermove = e => { const dt = e.timeStamp - lt, v = dt > 0 && dt < 90 ? (e.clientX - lx) / dt : 0; lx = e.clientX; lt = e.timeStamp; if (!still) c.style.setProperty('--lean', clamp(-50, v * 26, 50) + 'deg') }; c.onpointerleave = () => c.style.setProperty('--lean', '0deg');
-      return null
+      /* משב רוח קטן עובר בלהבות, וניצוצות מעל העוגה */
+      return async () => { if (el.classList.contains('out')) return lit(true); for (const a of [-34, 30, -18, 10, 0]) { c.style.setProperty('--lean', a + 'deg'); await wait(330) } const r = c.getBoundingClientRect(); fx.poof(r.left + r.width / 2, r.top + r.height * .12, 12, ['#FFC93C', '#FFE48A', '#fff']) }
     },
     solar(el) {
       const P = [...el.querySelectorAll('.pl')], b = el.querySelector('.hint'); let next = 8;
@@ -107,7 +108,7 @@ const scene = (() => {
     },
     quiz(el) {
       const q = el.querySelector('.qz'), t = q.firstChild, a = q.lastChild; let n = 0;
-      const show = () => { const [h, A, ok] = QZ[n]; t.textContent = h; a.innerHTML = A.map(x => `<button type="button">${x}</button>`).join(''); [...a.children].forEach((b, i) => b.onclick = () => { if (a.dataset.w) return; if (i !== ok) { b.classList.add('no'); b.setAttribute('aria-label', A[i] + ', לא נכון'); return nope(b) } b.classList.add('yes'); a.dataset.w = 1; $('live').textContent = 'נכון!'; fx.poof(...mid(b), 24); move(el.querySelector('.q1'), 'hop'); setTimeout(() => { delete a.dataset.w; n = (n + 1) % QZ.length; an(q, [{ opacity: 1 }, { opacity: 0 }], 180).finished.then(() => { show(); an(q, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 320) }) }, 1300) }) }; show(); return null
+      const show = () => { const [h, A, ok] = QZ[n]; t.textContent = h; a.innerHTML = A.map(x => `<button type="button">${x}</button>`).join(''); [...a.children].forEach((b, i) => b.onclick = () => { if (a.dataset.w) return; if (i !== ok) { b.classList.add('no'); b.setAttribute('aria-label', A[i] + ', לא נכון'); return nope(b) } b.classList.add('yes'); a.dataset.w = 1; $('live').textContent = 'נכון!'; fx.poof(...mid(b), 24); move(el.querySelector('.q1'), 'hop'); setTimeout(() => { delete a.dataset.w; n = (n + 1) % QZ.length; an(q, [{ opacity: 1 }, { opacity: 0 }], 180).finished.then(() => { show(); an(q, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 320) }) }, 1300) }) }; show(); let u = 0; return () => { const e = el.querySelector(u++ % 2 ? '.q2' : '.q1'); move(e, u % 2 ? 'hop' : 'shake') }
     },
     target(el) {
       const BAG = '<svg viewBox="0 0 60 60"><path d="M9 14c12 5 30 5 42 0 6 12 6 24 0 36-12-5-30-5-42 0-6-12-6-24 0-36z" fill="#EF5A8C" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M16 21c9 3 19 3 28 0M16 43c9-3 19-3 28 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><g fill="#FFC93C"><circle cx="24" cy="31" r="3"/><circle cx="32" cy="35" r="3"/><circle cx="36" cy="28" r="3"/></g></svg>';
@@ -115,12 +116,12 @@ const scene = (() => {
         const sx = r.width / 2 - x, sy = r.height * 1.1 - y, K = []; for (let i = 0; i <= 12; i++) { const u = i / 12; K.push({ transform: `translate(${sx * (1 - u)}px,${sy * (1 - u) - Math.sin(u * 3.1416) * r.height * .3}px) rotate(${-540 * (1 - u)}deg) scale(${2.3 - 1.3 * u})` }) }
         b.animate(K, { duration: 560, easing: 'linear' }).onfinish = () => { b.animate([{ transform: 'scale(1.35,.7)' }, { transform: 'scale(.9,1.1)' }, { transform: 'none' }], 260); if (tg) { jelly(tg); say2(tg, tg.dataset.t); fx.poof(r.left + x, r.top + y, 16) } b.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${r.height}px) rotate(80deg)`, opacity: 1 }], { duration: 620, delay: tg ? 900 : 90, easing: 'ease-in', fill: 'forwards' }).onfinish = () => b.remove() } };
       el.addEventListener('click', e => { const t = e.target.closest('.tg'), r = el.getBoundingClientRect(); if (t && !e.detail) { const q = t.getBoundingClientRect(); return toss(q.left + q.width / 2 - r.left, q.top + q.height / 2 - r.top, t) } toss(e.clientX - r.left, e.clientY - r.top, t) });
-      return () => { const t = el.querySelectorAll('.tg')[3], q = t.getBoundingClientRect(), r = el.getBoundingClientRect(); toss(q.left + q.width * .5 - r.left, q.top + q.height * .55 - r.top, t) }
+      let u = 3; return () => { const t = el.querySelectorAll('.tg')[u % 5]; u += 2; const  q = t.getBoundingClientRect(), r = el.getBoundingClientRect(); toss(q.left + q.width * .5 - r.left, q.top + q.height * .55 - r.top, t) }
     },
     truth(el) {
       const B = [...el.querySelectorAll('.td')], n = { t: 0, d: 0 };
       const flip = async b => { const c = b.dataset.c; if (b.classList.contains('on')) { b.classList.remove('on'); await wait(still ? 0 : 380); n[c] = (n[c] + 1) % 4; b.querySelector('i img').src = `${I}paj-${c}${n[c]}.webp`; return } B.forEach(x => x !== b && x.classList.contains('on') && flip(x)); b.classList.add('on') };
-      B.forEach(b => b.onclick = () => flip(b)); return async () => { flip(B[1]); await wait(2600); if (!el.dataset.mine) flip(B[1]) }
+      B.forEach(b => b.onclick = () => flip(b)); let u = 0; return async () => { const b = B[++u % 2]; if (!b.classList.contains('on')) flip(b); await wait(2600); if (!el.dataset.mine && b.classList.contains('on')) flip(b) }
     },
     mask(el) {
       const b = el.querySelector('.hint'), t = el.querySelector('.tdy'), go = () => { const v = el.classList.toggle('zzz'); b.textContent = v ? 'בוקר טוב, דובי' : 'לילה טוב, דובי'; jelly(t) }; b.onclick = t.onclick = go; return async () => { go(); await wait(4200); if (!el.dataset.mine) go() }
@@ -129,10 +130,16 @@ const scene = (() => {
 
   return {
     html(s, k) { const t = s.split('+'); return photo[t[0]] ? `<div class="stage sc sc-ph n${t.length}">${t.map(ph).join('')}</div>` : `<div class="stage sc sc-${s}" data-sc="${s}" data-k="${k}">${H[s](k)}</div>` },
-    /* כל סצנה מתעוררת כשמתקרבים אליה, ומדגימה את עצמה פעם אחת כשהיא באמצע המסך */
+    /* כל סצנה מתעוררת כשמתקרבים אליה. כשהיא באמצע המסך היא מדגימה את עצמה שוב ושוב, עם הפסקה,
+       עד שנוגעים בה. כשיוצאים וחוזרים היא מתחילה מחדש */
     wire(root) {
+      const run = async el => {
+        if (el._run) return; el._run = 1; await wait(1700);
+        while (el._vis && el.isConnected && !el.dataset.mine) { if (!still && !document.hidden && !document.querySelector('dialog[open]')) await el._demo(); await wait(el._demo.rest || 4200) }
+        el._run = 0
+      };
+      const show = new IntersectionObserver(L => L.forEach(e => { const el = e.target; el._vis = e.isIntersecting; if (el._vis) { delete el.dataset.mine; run(el) } }), { rootMargin: '-12% 0px -16% 0px', threshold: .6 });
       const near = new IntersectionObserver(L => L.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); const el = e.target; el._demo = W[el.dataset.sc](el, el.dataset.k); ['pointerdown', 'keydown'].forEach(n => el.addEventListener(n, () => el.dataset.mine = 1)); if (el._demo) show.observe(el) }), { rootMargin: '500px 0px' });
-      const show = new IntersectionObserver(L => L.forEach(e => { if (!e.isIntersecting) return; show.unobserve(e.target); setTimeout(() => { if (!still && !e.target.dataset.mine) e.target._demo() }, 2300) }), { rootMargin: '-12% 0px -22% 0px', threshold: .7 });
       const life = new IntersectionObserver(L => L.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '80px' });
       root.querySelectorAll('.sc').forEach(e => { life.observe(e); if (e.dataset.sc) near.observe(e) })
     }

@@ -73,7 +73,7 @@ section{padding-block:calc(var(--sec)/2)}
 .fun .dt,.fun .sk{aspect-ratio:1;border-radius:50%}.fun .sk{border-radius:0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}.fun .sprk{aspect-ratio:2.4;border-radius:9px}.fun .say2{background:#fff;color:var(--purple);font:800 8cqw 'Playpen Sans Hebrew';padding:1.5cqw 4cqw;border-radius:99px;white-space:nowrap}.fun .zz{color:#fff;font-weight:800}
 .look{position:absolute;bottom:14px;right:14px;padding:5px 14px;border-radius:99px;background:#fff;color:var(--purple);font-weight:600;font-size:var(--small);opacity:0;transform:translateY(8px);transition:.25s}
 @media(hover:hover){.stage:hover .a{transform:rotate(9deg) translate(5%,-3%)}.stage:hover .b{transform:rotate(-13deg) translate(-5%,-2%)}.stage:hover .lead-st,.stage:hover .solo{transform:rotate(-7deg) scale(1.1)}.stage:hover .bf{opacity:1}.stage:hover .look{opacity:1;transform:none}}
-.stage:focus-visible .look{opacity:1;transform:none}
+.stage.near .a{transform:rotate(9deg) translate(5%,-3%)}.stage.near .b{transform:rotate(-13deg) translate(-5%,-2%)}.stage.near .c{transform:rotate(12deg) translate(3%,-7%)}.stage.near .lead-st,.stage.near .solo{transform:rotate(-7deg) scale(1.1)}.stage:focus-visible .look{opacity:1;transform:none}
 .card h3{margin-top:18px}.card .mt{font-size:var(--small);margin-top:5px;font-weight:500}.card .d{margin-top:8px}
 .acts{display:flex;gap:10px;margin-top:auto;padding-top:16px}.acts .btn,.acts .sec{flex:1;padding-inline:12px}
 .card h3 a{text-decoration:none;color:inherit}.card h3 a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
