@@ -23,7 +23,7 @@ const discs = root => {
   const start = () => { started = true; size(); if (!still) B.forEach((b, i) => { b.y = -(Math.min(innerHeight, 1000) * .5 + 420); b.x = (i % 2 ? 1 : -1) * 60; b.vx = 0; b.drop = .12 + [2, 0, 3, 1, 4][i % 5] * .15 }); draw(); root.classList.add('go'); if (still) rest() };
   // בלי תנועה: כל כדור במקומו, עם הכיתוב
   const rest = () => B.forEach(b => { if (b.drop !== null || !b.a.classList.contains('in')) { b.x = b.y = b.vx = b.vy = b.r = b.w = 0; b.drop = null; b.a.classList.add('in') } });
-  new IntersectionObserver(E => { on = E.at(-1).isIntersecting; if (on) { if (!started) start(); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop) } }, { rootMargin: '0px 0px -18% 0px' }).observe(root);
+  new IntersectionObserver(E => { on = E.at(-1).isIntersecting; if (on) { if (!started) start(); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop) } }, { rootMargin: '0px 0px -8% 0px' }).observe(root);
   new ResizeObserver(() => started && size()).observe(root);
   B.forEach(b => {
     b.a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') b.over = 1 }); b.a.addEventListener('pointerleave', () => { b.over = 0; b.mx = b.my = 0 }); b.a.addEventListener('pointermove', e => { const r = b.a.getBoundingClientRect(), q = v => Math.max(-1, Math.min(1, v)); b.mx = q((e.clientX - r.left - r.width / 2) / b.R); b.my = q((e.clientY - r.top - b.R) / b.R) }); b.a.addEventListener('focus', () => { if (b.a.matches(':focus-visible')) b.over = 1 }); b.a.addEventListener('blur', () => b.over = 0);
