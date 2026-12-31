@@ -291,13 +291,13 @@
 
   const all = [];
   // בדף הבית: כרטיסי היצירה. בעמודי הערכות: הצילומים של היצירות, וגם לחיצה מפעילה את המדבקה
-  window.craftFun = () => { document.querySelectorAll('#craft .card .stage,.half[data-fun]').forEach(st => { if (st._fun) return; const h = st.dataset.fun, k = h || st.closest('.card').dataset.id.slice(2); if (!F[k]) return; const m = st._fun = mk(st, k); all.push(m); if (h) st.addEventListener('click', () => m.play()) }) }; window.craftFun();
+  window.craftFun = () => { document.querySelectorAll('#craft .card .stage,#mg .card .stage[data-open^="c:"],.half[data-fun]').forEach(st => { if (st._fun) return; const h = st.dataset.fun, k = h || st.closest('.card').dataset.id.slice(2); if (!F[k]) return; const m = st._fun = mk(st, k); all.push(m); if (h) st.addEventListener('click', () => m.play()) }) }; window.craftFun();
   /* בטלפון אין עכבר: המדבקה של הכרטיס שבאמצע המסך מתנגנת, אחת בכל פעם.
      בעמודי הערכות זה קורה גם במחשב, וחוזר על עצמו כל עוד הצילום במרכז */
   {
     const touch = matchMedia('(hover:none)').matches, seen = new Set, mk = o => new IntersectionObserver(E => E.forEach(e => { const m = all.find(m => m.st === e.target); e.isIntersecting ? (m.at = performance.now() + 1500, seen.add(m)) : (seen.delete(m), m.done = 0) }), o);
     const io = mk({ rootMargin: '-28% 0px -28% 0px', threshold: .6 }), big = mk({ rootMargin: '-12% 0px -16% 0px', threshold: .6 });
-    all.forEach(m => m.h ? big.observe(m.st) : touch && io.observe(m.st));
+    all.forEach(m => m.h ? big.observe(m.st) : (touch || m.st.closest('#mg')) && io.observe(m.st));
     setInterval(() => { if (busy || still || document.hidden) return; const n = performance.now(), m = [...seen].find(m => m.h ? n > m.at : !m.done); if (m) { m.done = 1; m.at = n + 8200; m.play() } }, 500)
   }
   new MutationObserver(() => still && all.forEach(m => m.stop())).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
