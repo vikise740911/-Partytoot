@@ -86,7 +86,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;overscroll-behavior:c
 .x{width:46px;height:46px;border:0;border-radius:50%;background:var(--lilac);color:var(--purple);flex:none;display:grid;place-items:center}.x:hover{background:var(--yellow);color:var(--ink)}
 .txt .mt{font-weight:600;color:var(--purple);margin:10px 0}
 .txt ul,.bagb ul{padding-inline-start:20px}.txt ol{list-style:none;counter-reset:i;display:grid;gap:10px}.txt ol li{counter-increment:i;display:grid;grid-template-columns:32px 1fr;gap:10px}.txt ol li::before{content:counter(i);font-weight:700;width:30px;height:30px;border-radius:50%;background:var(--lilac);color:var(--purple);display:grid;place-items:center;line-height:1}
-.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}details{margin-top:18px}summary{font-weight:600;color:var(--purple);cursor:pointer;min-height:44px;align-content:center}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}#dlg .files{position:sticky;bottom:0;z-index:2;background:#fff;margin:24px -6px 0;padding:14px 6px;border-top:2px solid var(--lilac)}details{margin-top:18px}summary{font-weight:600;color:var(--purple);cursor:pointer;min-height:44px;align-content:center}
 /* המסיבה שלי */
 #bag{margin:0 auto 0 0;height:100dvh;max-height:none;width:min(520px,100vw);max-width:none;overflow:auto}#bag[open]{animation:side .3s ease}@keyframes side{from{transform:translateX(-60px);opacity:0}}
 .bagb{padding:26px max(24px,4vw) 40px}.bagb .hd{display:flex;justify-content:space-between;align-items:center}.bagb h2{font-size:44px}
