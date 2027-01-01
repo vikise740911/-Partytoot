@@ -149,6 +149,7 @@
 /* שורות מלאות בכל רוחב */
 @media(min-width:821px) and (max-width:1080px){.grid{grid-template-columns:repeat(4,1fr)}.grid.five{grid-template-columns:repeat(5,1fr);column-gap:14px}.card h3{font-size:19px}.card .d{display:none}.disc{flex-basis:16%}.disc h3{font-size:20px}}
 @media(max-width:820px){.disc:first-child{flex-basis:52%;margin-inline:20%}}
+@media(min-width:621px) and (max-width:820px){.disc,.disc:first-child{flex-basis:16%;margin-inline:0}.disc h3{font-size:20px}}
 #gg .wide .stage{min-height:0}#gg .wide .pg.a.snap{width:44%;inset:21% 5% auto auto}#gg .wide .pg.b.bk{width:27%;inset:9% auto auto 23%}#gg .wide .pg.b.bk.l{width:41%;inset:12% auto auto 12%}#gg .wide .lead-st{width:22%;height:56%;left:2%}
 #gg .wide .pg.c.snap{width:36%;inset:8% auto auto 27%}#gg .wide .pg.c~.a.snap{width:46%;inset:20% 4% auto auto}#gg .wide .pg.c~.lead-st{width:16%;height:38%}
 @media(max-width:820px){#gg .wide .stage{aspect-ratio:2.1;flex:none}}
@@ -185,23 +186,23 @@
 #talk{background:var(--lilac);padding-block:clamp(48px,6vw,88px);margin-top:var(--sec);overflow:clip}main+footer{margin-top:0}
 #talk .w{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 #talk .lead{margin-top:12px;max-width:30em}
-.tps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px;padding:0;border:0}.tps legend{padding:0;margin-bottom:10px;font-weight:600}
-.go{display:flex;flex-wrap:wrap;gap:12px}.adr{margin-top:16px;font-size:17px}.adr a{color:var(--purple);font-weight:600;direction:ltr;unicode-bidi:isolate}
-.envw{container-type:inline-size;width:min(100%,470px);margin-inline:auto;padding-top:min(43cqw,190px)}
-.envw{padding-top:0}.tenv{position:relative;height:104cqw;perspective:200cqw;transform-origin:50% 80%}
-.tenv>*{position:absolute}.bk{inset:auto 0 0;height:60cqw;background:#E3A51A;border-radius:0 0 4cqw 4cqw}
-.flp{left:0;right:0;bottom:60cqw;height:34cqw;background:#F0B428;clip-path:polygon(0 100%,46% 4%,50% 0,54% 4%,100% 100%);transform-origin:50% 100%;z-index:0;transition:transform .45s ease-in-out}
-.tenv.shut .flp{transform:rotateX(180deg);z-index:4;background:#FFD566}
+#talk .tps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px;padding:0;border:0}#talk .tps legend{padding:0;margin-bottom:10px;font-weight:600}
+#talk .go{display:flex;flex-wrap:wrap;gap:12px}#talk .adr{margin-top:16px;font-size:17px}#talk .adr a{color:var(--purple);font-weight:600;direction:ltr;unicode-bidi:isolate}
+#talk .envw{container-type:inline-size;width:min(100%,470px);margin-inline:auto;padding-top:min(43cqw,190px)}
+#talk .envw{padding-top:0}#talk .tenv{position:relative;height:104cqw;perspective:200cqw;transform-origin:50% 80%}
+#talk .tenv>*{position:absolute}#talk .bk{inset:auto 0 0;height:60cqw;background:#E3A51A;border-radius:0 0 4cqw 4cqw}
+#talk .flp{left:0;right:0;bottom:60cqw;height:34cqw;background:#F0B428;clip-path:polygon(0 100%,46% 4%,50% 0,54% 4%,100% 100%);transform-origin:50% 100%;z-index:0;transition:transform .45s ease-in-out}
+#talk .tenv.shut .flp{transform:rotateX(180deg);z-index:4;background:#FFD566}
 /* המסגרת חותכת את המכתב בתחתית המעטפה, שלא יציץ מתחתיה */
-.lw{inset:-6cqw 0 0;overflow:hidden;border-radius:0 0 4cqw 4cqw;z-index:1}.let{position:absolute;left:7cqw;right:7cqw;bottom:8cqw;height:88cqw;background:#fff;border-radius:2.4cqw;padding:7cqw 7cqw 0;z-index:1;color:var(--ink);transition:transform .7s cubic-bezier(.2,.9,.25,1.12)}
-.let b{display:block;font:800 7.6cqw/1.1 "Playpen Sans Hebrew",Fredoka,sans-serif;color:var(--purple);margin-bottom:2.6cqw}
-.let p{margin:0;font-size:max(15px,5cqw);line-height:9cqw;min-height:27cqw;background:repeating-linear-gradient(#0000 0 calc(9cqw - 2px),var(--tile) 0 9cqw)}
-.fr{inset:auto 0 0;height:60cqw;width:100%;z-index:2}
-.tenv .sl{width:27cqw;left:36.5cqw;bottom:9cqw;z-index:5}
-.tenv .prt{height:40cqw;width:auto;left:-7cqw;bottom:-3cqw;z-index:6;transform-origin:50% 95%}
-.tenv.in .let{transform:translateY(54cqw)}.tenv.half .let{transform:translateY(30cqw);transition-duration:.28s;transition-timing-function:ease-in}
-@media(hover:hover){.tenv:not(.in):not(.half):hover .let{transform:translateY(-3cqw)}}
-@media(max-width:820px){#talk .w{grid-template-columns:1fr}.envw{width:min(88%,360px);order:2}.go>*{flex:1 1 100%}}
+#talk .lw{inset:-6cqw 0 0;overflow:hidden;border-radius:0 0 4cqw 4cqw;z-index:1}#talk .let{position:absolute;left:7cqw;right:7cqw;bottom:8cqw;height:88cqw;background:#fff;border-radius:2.4cqw;padding:7cqw 7cqw 0;z-index:1;color:var(--ink);transition:transform .7s cubic-bezier(.2,.9,.25,1.12)}
+#talk .let b{display:block;font:800 7.6cqw/1.1 "Playpen Sans Hebrew",Fredoka,sans-serif;color:var(--purple);margin-bottom:2.6cqw}
+#talk .let p{margin:0;font-size:max(15px,5cqw);line-height:9cqw;min-height:27cqw;background:repeating-linear-gradient(#0000 0 calc(9cqw - 2px),var(--tile) 0 9cqw)}
+#talk .fr{inset:auto 0 0;height:60cqw;width:100%;z-index:2}
+#talk .tenv .sl{width:27cqw;left:36.5cqw;bottom:9cqw;z-index:5}
+#talk .tenv .prt{height:40cqw;width:auto;left:-7cqw;bottom:-3cqw;z-index:6;transform-origin:50% 95%}
+#talk .tenv.in .let{transform:translateY(54cqw)}#talk .tenv.half .let{transform:translateY(30cqw);transition-duration:.28s;transition-timing-function:ease-in}
+@media(hover:hover){#talk .tenv:not(.in):not(.half):hover .let{transform:translateY(-3cqw)}}
+@media(max-width:820px){#talk .w{grid-template-columns:1fr}#talk .envw{width:min(88%,360px);order:2}#talk .go>*{flex:1 1 100%}}
 .still .tenv *{transition:none!important}
 </style></head>
 <body>
