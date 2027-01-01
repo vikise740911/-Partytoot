@@ -38,16 +38,16 @@
 .pr-dim,.pr-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}.pr-dim{z-index:4;background:#170a3a;mix-blend-mode:multiply}.pr-glow{z-index:5;background:radial-gradient(42% 46% at var(--gx,30%) var(--gy,42%),#ffb347cc,#ff9a3c55 45%,#ff9a3c00 75%);mix-blend-mode:screen}.dark .pr-dim{opacity:.74}.dark .pr-glow{opacity:.8}
 .dark .pr-fl b{box-shadow:0 0 calc(var(--u)*1.8) calc(var(--u)*.6) #ffb84aaa}
 /* כפתורים בתחתית */
-.pr-bar{position:absolute;inset:auto 14px 14px;z-index:8;display:flex;gap:10px;justify-content:space-between;align-items:center;pointer-events:none}.pr-bar>*{pointer-events:auto;white-space:nowrap}.pr-bar .sec{background:#fff}.pr-bar .get{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;background:var(--yellow);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 4px 12px rgba(20,8,40,.25)}.pr-bar .get[hidden]{display:none}.pr-bar .get svg{width:20px;height:20px}
-.pr-bar button{min-height:46px;padding:0 18px!important;border-radius:99px;background:#fff!important;color:var(--purple);font:600 18px/1 inherit;font-family:inherit;box-shadow:0 4px 12px rgba(20,8,40,.25)}.pr-bar button:focus-visible,.pr-bar .get:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
-@media(max-width:640px){.pr-bar{inset:auto 10px 10px;gap:6px}.pr-bar button,.pr-bar .get{font-size:16px;padding:0 14px!important}}
+.pr-bar{position:absolute;inset:auto 14px 14px;z-index:8;display:flex;gap:10px;justify-content:space-between;align-items:center;pointer-events:none}.pr-bar>*{pointer-events:auto;white-space:nowrap}.pr-bar .sec{background:#fff}#get[hidden]{display:none}.pr-bar .add{background:var(--purple)!important;color:#fff;border:0}.pr-bar .add[aria-pressed=true]{background:var(--yellow)!important;color:var(--ink)}
+.pr-bar button{min-height:46px;padding:0 18px!important;border-radius:99px;background:#fff!important;color:var(--purple);font:600 18px/1 inherit;font-family:inherit;box-shadow:0 4px 12px rgba(20,8,40,.25)}.pr-bar button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media(max-width:640px){.pr-bar{inset:auto 10px 10px;gap:6px}.pr-bar button{font-size:16px;padding:0 14px!important}}
 .proom.off *{animation-play-state:paused!important}.still .proom *{transition:none!important}.still .pr-fl b{animation:none}
 [data-t=fai]{--dc:#4fa594}[data-t=spa]{--dc:#c97a1c}[data-t=coo]{--dc:#157d8c}[data-t=paj]{--dc:#4a2878}
 .pr-guests{position:absolute;inset:0 0 63%;z-index:1}.pr-g:nth-child(1){bottom:26%;width:50%}.pr-g:nth-child(2){bottom:24%;width:52%}.pr-g:nth-child(3){bottom:0;width:62%}.pr-post{top:4.5%;width:70%}.pr-post.wide{top:8%;width:95%}
 .tall :is([data-i=cc1],[data-i=cc2],[data-i=cc3],[data-s=cc1],[data-s=cc2],[data-s=cc3]){display:none}
 
 .tall .pr-bar{flex-direction:row-reverse}
-@media(max-width:360px){.pr-bar{inset:auto 6px 8px;gap:4px}.pr-bar button,.pr-bar .get{font-size:14px;padding:0 10px!important;gap:5px}.pr-bar .get svg{width:16px;height:16px}}
+@media(max-width:360px){.pr-bar{inset:auto 6px 8px;gap:4px}.pr-bar button{font-size:14px;padding:0 10px!important;gap:5px}.pr-bar .add svg{width:16px;height:16px}}
 /* כרטיס עומד על השולחן עם הלוגו */
 .pr-card{position:absolute;left:67%;top:72%;width:13%;aspect-ratio:2.5;display:grid;place-items:center;background:linear-gradient(#fff,#F4EEE8);border-radius:3px;transform:perspective(260px) rotateX(16deg);transform-origin:50% 100%;box-shadow:0 5px 5px -2px rgba(40,20,10,.38),0 12px 14px -4px rgba(40,20,10,.3)}
 .pr-card img{position:static;width:86%;height:auto}@media(max-width:900px){.pr-card{left:62.3%;top:66%;width:11%}}@media(max-width:640px){.pr-card{left:60%;top:63%}}.tall .pr-card{left:var(--cl,50.5%);top:82.5%;width:14.5%}
