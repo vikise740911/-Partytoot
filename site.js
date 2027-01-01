@@ -28,9 +28,9 @@ return{h:'קישוטי '+KN[k],m:[],l:[...T[k].stops[0][4],...T[k].stops.at(-1)[
 /* סל המסיבה, נשמר בדפדפן. ערכה (k) או כל הקישוטים (d) נכנסים לסל כפריטים נפרדים */
 const parts=id=>{const[t,k]=id.split(':');return t==='d'?item(id).l.map((_,i)=>`e:${k}:${i}`):t==='k'?[...T[k].stops.map(s=>HOW(s[3],k)).filter(Boolean),...parts('d:'+k)]:[id]};
 let bag=[];try{bag=[...new Set(JSON.parse(localStorage.ptBag||'[]').flatMap(i=>{try{return parts(i).filter(p=>item(p).h)}catch{return[]}}))]}catch{}
-let ok={};try{ok=JSON.parse(localStorage.ptNeed||'{}')}catch{}
+try{localStorage.removeItem('ptNeed')}catch{}
 let got={};try{got=JSON.parse(localStorage.ptDone||'{}')}catch{}
-const save=()=>{try{localStorage.ptBag=JSON.stringify(bag);localStorage.ptNeed=JSON.stringify(ok)}catch{}},inBag=id=>parts(id).every(p=>bag.includes(p));
+const save=()=>{try{localStorage.ptBag=JSON.stringify(bag)}catch{}},inBag=id=>parts(id).every(p=>bag.includes(p));
 const BI='<svg class="p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 10H5zM7.5 10l3-6M16.5 10l-3-6M9.5 13.5v3M14.5 13.5v3"/></svg>',YI='<svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l6 6L20.5 6"/></svg>',DI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7 10l5 5 5-5M4 20h16"/></svg>';
 /* הוסף למסיבה: הכפתור הראשי בכל האתר. dlb: הורדה מיידית של הקובץ, בחלון ההסבר ובסל */
 const add=(id,h,c='',n='הוסף למסיבה')=>`<button type="button" class="add ${c}" data-add="${id}" aria-pressed="${inBag(id)}" aria-label="${n}: ${h}">${BI}${YI}<span class="ad"><span>${n==='הוסף למסיבה'?'למסיבה':n}</span><span>במסיבה</span></span></button>`;
@@ -40,12 +40,25 @@ const duo=(id,x=item(id))=>`<div class="duo">${add(id,x.h)}${!x.l||!x.l.length?'
 const DDX={post:'מדפיסים ותולים על הדלת, שכולם יראו איפה המסיבה.',flags:'גוזרים את הדגלים ומחברים אותם לחוט או לסרט.',cake:'מדפיסים על דף אכיל, גוזרים לפי הקו ומניחים על העוגה. ההדפסה חייבת להיות בדיו אכיל, למשל בחנות לציוד אפייה.',circ:'גוזרים את העיגולים, מדביקים על קיסמים ותוקעים בקאפקייקס.',ast:'מדפיסים על דף מדבקות, לפי מספר הילדים, וגוזרים. כותבים על כל מדבקה את השם של אחד האסטרונאוטים ומדביקים על החולצה. בכל דף ארבע מדבקות.'};
 const dls=(x,n='')=>(x.l||[]).map(([m,f])=>dlb(m==='להורדה'?n:m,f,m==='להורדה'?x.h:x.h+', '+m)).join('');
 const sync=()=>{document.querySelectorAll('[data-add]').forEach(b=>b.setAttribute('aria-pressed',inBag(b.dataset.add)));document.querySelectorAll('.bag').forEach(b=>{b.querySelector('b').textContent=bag.length;b.classList.toggle('has',!!bag.length)});save()};
-const drawBag=()=>{const I=bag.map(i=>[i,item(i)]),g=I.filter(([,x])=>x.min),t=g.reduce((a,[,x])=>a+x.min,0),need=I.filter(([,x])=>x.n),GR=[['משחקים','bgph'],['יצירות','c'],['קישוטים','e']].map(([n,k])=>[n,I.filter(([i])=>k.includes(i[0]))]).filter(([,l])=>l.length);
+const drawBag=()=>{const I=bag.map(i=>[i,item(i)]),GR=[['משחקים','bgph'],['יצירות','c'],['קישוטים','e']].map(([n,k])=>[n,I.filter(([i])=>k.includes(i[0]))]).filter(([,l])=>l.length);
 const row=([i,x])=>`<div class="it"><img${x.ph?' class="ph"':''} src="${x.pic}" alt=""><div><h3>${(p=>p?`<a href="${p}.html">${x.h}</a>`:x.h)(PG[i[0]==='p'?'g:חבילה עוברת':i[0]==='h'?'g:חפש את המטמון':i[0]==='g'?'g:'+x.h:i])}</h3>${x.m.length?`<p class="small">${x.m.join(' · ')}</p>`:''}${x.l?`<div class="ln">${dls(x,'להורדה')}</div>`:'<p class="small">בלי הדפסה</p>'}</div><button type="button" class="x noprint" data-rm="${i}" aria-label="להסיר את ${x.h}">${XI}</button></div>`;
 $('bagb').innerHTML=`<div class="hd"><h2 id="bt">המסיבה שלי</h2><button type="button" class="x noprint" data-x aria-label="סגירה">${XI}</button></div>`+(!I.length?`<div class="empty"><img class="st" src="img/c-pjb1.webp" alt=""><h3>הסל עוד ריק</h3><p>לוחצים על "למסיבה" ליד משחק, יצירה או קישוט, והכול נאסף כאן. מכאן גם מורידים את הקבצים, בחינם.</p></div>`:
-(g.length?`<div class="time"><h3>${t} דקות של משחקים</h3><div class="bar"><i style="width:${Math.min(100,t/1.2)}%"></i></div><p class="small">${t<=90?'במסיבה של שעתיים נשאר זמן גם ליצירה ולעוגה.':t<=120?'זה ממלא כמעט את כל השעתיים. להשאיר זמן לעוגה!':'זה יותר משעתיים. אולי לשמור משחק אחד לסוף, אם יישאר זמן.'}</p></div>`:'')+
 GR.map(([n,l])=>`<h4>${n}</h4>${l.map(row).join('')}`).join('')+
-(need.length?`<h4>מה להכין</h4><div class="need">${need.map(([i,x])=>x.n.map((n,j)=>`<label><input type="checkbox" data-n="${i}:${j}"${ok[i+':'+j]?' checked':''}><span>${n} <small class="small">(${x.h})</small></span></label>`).join('')).join('')}</div>`:'')+`<div class="files noprint"><button type="button" class="btn" data-print="pb">להדפסת הרשימה</button><button type="button" class="sec" data-clear>לרוקן את הסל</button></div><p class="sig"><img src="img/logo.svg" alt=""><span>PartyTOOT.co.il</span></p>`);mark2()};
+zbox()+`<div class="files noprint"><button type="button" class="sec" data-clear>לרוקן את הסל</button></div><p class="sig"><img src="img/logo.svg" alt=""><span>PartyTOOT.co.il</span></p>`);mark2()};
+/* כל קובצי הסל ב־ZIP אחד. נבנה בדפדפן של הגולש. הקבצים כבר דחוסים, אז רק אוספים אותם */
+const zfiles=()=>{const u=new Map,names=new Set;bag.forEach(i=>{const x=item(i);(x.l||[]).forEach(([m,f])=>{if(u.has(f))return;const b=(x.h+(m==='להורדה'?'':', '+m)).replace(/[\\/:*?"<>|]/g,'').trim();let n=b,k=2;while(names.has(n))n=b+' '+k++;names.add(n);u.set(f,n+'.pdf')})});return[...u]};
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+const mkzip=F=>{const d=new Date,tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,dt=d.getFullYear()-1980<<9|d.getMonth()+1<<5|d.getDate(),P=[],C=[];let o=0,cs=0;
+F.forEach(([n,b])=>{const nm=new TextEncoder().encode(n),c=CRC(b),rec=(z,len)=>{const h=new DataView(new ArrayBuffer(len)),s=z?2:0;h.setUint32(0,z?0x02014b50:0x04034b50,true);if(z)h.setUint16(4,20,true);[[4,20],[6,0x800],[8,0],[10,tm],[12,dt]].forEach(([p,v])=>h.setUint16(p+s,v,true));[[14,c],[18,b.length],[22,b.length]].forEach(([p,v])=>h.setUint32(p+s,v,true));h.setUint16(26+s,nm.length,true);if(z)h.setUint32(42,o,true);return new Uint8Array(h.buffer)};
+C.push(rec(1,46),nm);cs+=46+nm.length;P.push(rec(0,30),nm,b);o+=30+nm.length+b.length});
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,F.length,true);e.setUint16(10,F.length,true);e.setUint32(12,cs,true);e.setUint32(16,o,true);return new Blob([...P,...C,e],{type:'application/zip'})};
+let zurl='',zrun=0;const INAPP=/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);
+const zbox=()=>{zrun++;const n=zfiles().length;return n<2?'':`<div class="zip"><button type="button" class="btn" data-zip><span>להורדת כל הקבצים (ZIP)</span>${DI}</button><p class="small" role="status">${INAPP?'אם ההורדה לא מתחילה, פותחים את האתר בדפדפן הרגיל, למשל כרום או ספארי.':`${n} קבצים בקובץ אחד. אפשר גם להוריד כל קובץ בנפרד.`}</p></div>`};
+const dozip=async b=>{const box=b.closest('.zip'),p=box.querySelector('p'),sp=b.querySelector('span'),L=zfiles(),me=++zrun,F=[];b.setAttribute('aria-disabled','true');sp.textContent='אוספים את הקבצים';
+try{for(const[f,n]of L){p.textContent=`קובץ ${F.length+1} מתוך ${L.length}`;const r=await fetch(url(f));if(!r.ok)throw 0;F.push([n,new Uint8Array(await r.arrayBuffer())]);if(me!==zrun)return}
+if(zurl)URL.revokeObjectURL(zurl);zurl=URL.createObjectURL(mkzip(F));const a=document.createElement('a');a.className='btn';a.href=zurl;a.download='PartyTOOT - המסיבה שלי.zip';a.innerHTML=`<span>לשמירת ה־ZIP</span>${DI}`;b.replaceWith(a);p.textContent='הקובץ מוכן. ההורדה לא התחילה? לוחצים שוב על הכפתור.';a.click();
+L.forEach(([f])=>got[f]=1);try{localStorage.ptDone=JSON.stringify(got)}catch{}mark2();dispatchEvent(new Event('dl'))}
+catch{if(me!==zrun)return;b.removeAttribute('aria-disabled');sp.textContent='לנסות שוב';p.textContent='לא הצלחנו לאסוף את הקבצים. אפשר לנסות שוב, או להוריד כל קובץ בנפרד.'}};
 const mark2=()=>document.querySelectorAll('.it .dlb').forEach(a=>a.classList.toggle('done',!!got[a.dataset.f]));
 const XI='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
 /* חלון הסבר. הכפתורים נשארים תמיד למטה: הוספה לסל, והורדה מיידית */
@@ -74,18 +87,17 @@ else if(b=q('a[data-f]')){got[b.dataset.f]=1;try{localStorage.ptDone=JSON.string
 else if(b=q('[data-open]')){if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault()}show(b.dataset.open)}
 else if(q('.bag')){drawBag();$('bag').showModal()}
 else if(b=q('[data-rm]')){bag.splice(bag.indexOf(b.dataset.rm),1);sync();drawBag()}
-else if(q('[data-clear]')){bag=[];ok={};sync();drawBag()}
+else if(b=q('[data-zip]')){if(b.getAttribute('aria-disabled')!=='true')dozip(b)}
+else if(q('[data-clear]')){bag=[];sync();drawBag()}
 else if(b=q('[data-print]')){document.body.className=b.dataset.print;print()}
 else if(q('[data-x]')||e.target.tagName==='DIALOG')(q('dialog')).close()});
-document.addEventListener('change',e=>{const n=e.target.dataset.n;if(n){ok[n]=e.target.checked;save()}});
+
 document.body.insertAdjacentHTML('beforeend','<dialog id="dlg" aria-labelledby="dt"></dialog><dialog id="bag" aria-labelledby="bt"><div class="bagb" id="bagb"></div></dialog><p class="vh" id="live" aria-live="polite"></p>');
 document.querySelectorAll('.bag').forEach(b=>b.insertAdjacentHTML('afterbegin',BI));sync();
-/* תנועה: אפשר לעצור הכול בכפתור, והבחירה נשמרת */
+/* תנועה: מי שביקש במכשיר שלו פחות תנועה מקבל את האתר בלי אנימציות */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let still=RM;try{still=still||localStorage.ptStill==='1'}catch{}
-const moBtn=RM?'':'<button type="button" class="mo" data-mo aria-label="לעצור את התנועה" title="לעצור או להפעיל את התנועה"><svg class="no" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg><svg class="go" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg></button>';
-const setStill=v=>{still=v;document.documentElement.classList.toggle('still',v);document.querySelectorAll('[data-mo]').forEach(b=>b.setAttribute('aria-label',v?'להפעיל את התנועה':'לעצור את התנועה'))};
-document.addEventListener('click',e=>{if(e.target.closest('[data-mo]')){setStill(!still);try{localStorage.ptStill=still?'1':''}catch{}}});
+let still=RM;try{localStorage.removeItem('ptStill')}catch{}
+const setStill=v=>{still=v;document.documentElement.classList.toggle('still',v)};
 /* כניסה בתנועה כשמגיעים לפריט: הדפים עולים, המדבקה נדבקת והכותרת קופצת מילה אחר מילה */
 // SLOW מאריך את התנועה, HOLD הוא ההשהיה לפני שהיא מתחילה (באלפיות שנייה)
 const pops=(root=document)=>{if(still)return;let SLOW=1.55,HOLD=110;const E='cubic-bezier(.2,1.5,.4,1)',an=(e,f,d,w=0)=>e&&e.animate(f,{duration:d*SLOW,delay:HOLD+w*SLOW,easing:E,fill:'backwards'});

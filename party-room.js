@@ -12,7 +12,7 @@ const partyRoom = (el, cb = {}) => {
   let th = '', lit = 0, open = false, flags = null, ready = null, moving = 0;
 
   el.innerHTML = `<div class="pr-in"><div class="pr-stage"><div class="pr-room"><img class="pr-bg" alt=""><div class="pr-hole"><div class="pr-guests"></div><i class="pr-sun"></i></div><button type="button" class="pr-door" aria-label="לפתוח את הדלת" aria-expanded="false"><span class="pr-leaf"><img class="pr-wood" alt=""><img class="pr-post" alt=""><i class="pr-edge"></i><i class="pr-sh"></i></span></button></div>
-  <div class="pr-table"><img class="pr-cloth" alt="">${IT.map(k => `<img class="pr-s" data-s="${k}" src="${D}${src(k)}-s.webp" alt="" draggable="false">`).join('')}<span class="pr-card"><img src="img/logo.svg" alt="PartyTOOT" draggable="false"></span>${IT.map(k => k === 'cake'
+  <div class="pr-table"><img class="pr-cloth" alt="">${IT.map(k => `<img class="pr-s" data-s="${k}" src="${D}${src(k)}-s.webp" alt="" draggable="false">`).join('')}<img class="pr-mark" src="${D}logo-wood.webp" alt="" draggable="false">${IT.map(k => k === 'cake'
     ? `<button type="button" class="pr-it pr-cake" data-i="cake" aria-label="עוגה עם ההדפס. לחיצה מכבה את האור ואת הנרות"><img src="${D}cake.webp" alt="" draggable="false"><img class="pr-print" alt="" draggable="false">${'<i class="pr-fl"><b></b></i>'.repeat(7)}</button>`
     : `<button type="button" class="pr-it" data-i="${k}" aria-label="${k === 'cup' ? 'כוס לימונדה' : 'קאפקייק עם עיגול'}"><span class="pr-top"><i></i><b><img alt="" draggable="false"><img alt="" draggable="false"></b></span><img class="pr-ph" src="${D}${src(k)}.webp" alt="" draggable="false">${k === 'cup' ? '<span class="pr-fizz"></span>' : ''}</button>`).join('')}</div></div>
   <div class="pr-flags" aria-hidden="true"></div><i class="pr-dim"></i><i class="pr-glow"></i></div>`;
@@ -24,7 +24,6 @@ const partyRoom = (el, cb = {}) => {
   const lay = () => {
     const w = el.clientWidth, h = el.clientHeight, lim = Math.min(600, Math.max(230, Math.min(330, innerHeight - 500)) * AR * .84), t = w < (tall ? lim + 16 : lim); if (!w) return; SW = Math.max(w, h * AR); const sh = SW / AR;
     stage.style.cssText = `width:${SW}px;height:${sh}px;left:${t ? Math.min(0, w * .47 - SW * .36) : (w - SW) / 2}px;top:${(h - sh) * .62}px`;
-    if (t) el.style.setProperty('--cl', Math.min(50.5, ((w * .53 - 10) / SW + .36 - .145) * 100) + '%'); // כרטיס הלוגו לא נחתך בטלפון צר
     if (t !== tall) { tall = t; el.classList.toggle('tall', t); const n = +t; set(q('.pr-cloth'), G.table); set(q('.pr-bg'), G.room); room.style.left = (t ? WALL * 100 : 0) + '%';
       IT.forEach(k => { const f = r => [r[0] + DX[k][n], r[1], r[2], r[3]]; set(q(`[data-i=${k}]`), f(G[src(k)])); set(q(`[data-s=${k}]`), f(G[src(k) + '-s'])) });
       set(door, G.leaf); set(q('.pr-hole'), [G.leaf[0] - .001, G.leaf[1], G.leaf[2] + .002, G.leaf[3]]) }

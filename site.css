@@ -46,7 +46,7 @@ section{padding-block:calc(var(--sec)/2)}
 .pur .sec{background:none;border-color:#fff;color:#fff}.pur .sec:hover{background:#fff;color:var(--purple)}
 /* שרשרת הדגלים: התנועה מחושבת ב־garland.js */
 .gar{position:relative;pointer-events:none;height:var(--gh,0);direction:ltr;z-index:2}.gar canvas,.gar svg{position:absolute;top:0;left:0}.gar svg{width:100%;height:100%;overflow:visible}
-.mo{width:46px;height:46px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;display:grid;place-items:center;flex:none}.mo:hover{background:#fff;color:var(--purple)}.mo svg{width:16px;height:16px}.mo .go,.still .mo .no{display:none}.still .mo .go{display:block}
+.mo{width:46px;height:46px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;display:grid;place-items:center;flex:none}
 .still h1 span,.still .bob,.still .belt div{animation-play-state:paused!important}
 .bob{animation:bob 4.6s ease-in-out infinite alternate}.bob:nth-child(2n){animation-duration:3.7s;animation-direction:alternate-reverse}@keyframes bob{from{rotate:-5deg;translate:0 -5px}to{rotate:5deg;translate:0 7px}}
 .belt{overflow-x:clip;direction:ltr;padding-bottom:26px}.belt div{display:flex;width:max-content;animation:belt 120s linear infinite}.belt:hover div{animation-play-state:paused}.belt img{width:clamp(58px,5.4vw,78px);aspect-ratio:1;object-fit:contain;margin-inline-end:clamp(26px,3.4vw,54px);flex:none}@keyframes belt{to{transform:translateX(-50%)}}
@@ -98,10 +98,10 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;overscroll-behavior:c
 /* המסיבה שלי */
 #bag{margin:0 auto 0 0;height:100dvh;max-height:none;width:min(520px,100vw);max-width:none;overflow:auto}#bag[open]{animation:side .3s ease}@keyframes side{from{transform:translateX(-60px);opacity:0}}
 .bagb{padding:26px max(24px,4vw) 40px}.bagb .hd{display:flex;justify-content:space-between;align-items:center}.bagb h2{font-size:44px}
-.time{background:var(--lilac);border-radius:var(--r);padding:20px 22px;margin-top:20px}.bar{height:14px;border-radius:99px;background:#fff;margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .5s}
+.bar{height:14px;border-radius:99px;background:#fff;margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .5s}
 .it{display:grid;grid-template-columns:76px 1fr 46px;gap:14px;padding:18px 0;border-bottom:2px solid var(--lilac);align-items:start}.it>img{width:76px;height:76px;object-fit:contain;background:var(--lilac);border-radius:14px;padding:6px}.it>img.ph{padding:0;object-fit:cover}
 .it .ln{display:flex;flex-wrap:wrap;gap:2px 14px}.it .ln{gap:8px;margin-top:8px}
-.need label{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:8px 0;cursor:pointer}.need input{width:22px;height:22px;accent-color:var(--purple);margin:2px 0}.need input:checked+span{text-decoration:line-through;opacity:.6}
+.zip{background:var(--lilac);border-radius:var(--r);padding:18px;margin-top:24px;text-align:center}.zip .btn{width:100%;min-height:52px}.zip .btn svg{width:22px;height:22px;flex:none}.zip .btn[aria-disabled]{opacity:.65;cursor:progress}.zip p{margin-top:8px}
 .empty{text-align:center;padding:40px 0}.empty img{width:190px;margin:auto}
 /* תחתית: רשימת כל העמודים, ומתחתיה החתימה */
 .all{border-bottom:2px solid #ffffff2b;margin-bottom:clamp(34px,4vw,56px)}footer .all .w{display:grid;grid-template-columns:1fr 1fr 1.2fr 2fr;gap:30px var(--gap);align-items:start;justify-content:normal;padding-bottom:clamp(30px,4vw,50px)}.all h3{color:var(--yellow);font-size:20px;margin-bottom:8px}.all ul{list-style:none}.all .w>div:last-child ul{columns:2;column-gap:var(--gap)}.all a{display:block;padding:4px 0;font-weight:400;text-decoration:none;line-height:1.35}.all a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -117,7 +117,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .dl2{grid-template-columns:1fr}.med{padding:22px;grid-template-columns:1fr 1fr;align-items:center}.med>:only-child{grid-column:1/-1;max-width:300px;margin:auto}.txt{padding:24px 20px 30px}#dlg{width:100vw;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0}
 .card h3{font-size:20px}.card .d{display:none}.acts{gap:2px 8px;padding-top:10px}.acts .add{font-size:16px;padding:0 11px 0 13px;gap:5px}.acts .duo{gap:6px;width:100%}.acts .duo .add{flex:1}.acts .add svg{width:20px;height:20px}.look{bottom:8px;right:8px;padding:3px 10px;font-size:14px}.stage .say{top:10px;right:10px;max-width:calc(100% - 20px);padding:4px 9px;font-size:14px;letter-spacing:-.01em}:root{--r:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{body>*{display:none!important}body{padding:0}body.pb #bag,body.pp #paper{display:block!important;position:static;width:auto;height:auto;overflow:visible}#bag .noprint{display:none}#bag .ln{display:none!important}}
+@media print{body>*{display:none!important}body{padding:0}body.pp #paper{display:block!important;position:static;width:auto;height:auto;overflow:visible}}
 
 /* צבע אחד לכל אזור: בינגו כחול, ערכות צהוב, משחקים סגול בהיר */
 #bingo,#stops{--tile:var(--blue)}#kits{--tile:var(--yellow)}#games,#more{--tile:var(--mid)}
